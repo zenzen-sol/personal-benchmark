@@ -22,6 +22,39 @@
    - You want the AI agent to make a de-identified copy of each of your benchmark folders. When you're done, you should have your original working folders, the second copies of those folders that you selected for your benchmark with the emails added to them, and a third copy of each benchmark folder after it has been de-identified.
    - If you ask a capable model to copy and de-identify the folders, it should do a decent job. If you want to be more thorough, use another AI platform to audit the de-identified folders. If you don't have another AI account, just start a new chat session in your AI account and ask that session to audit the other chat session's work. Keep going until you're comfortable that it caught everything you care about.
 
+   - **Prompt 1 — Make a de-identified copy**
+
+     ```text
+     Work on one matter at a time. Read the benchmark copy at [source folder]
+     and write the de-identified version to [output folder]. Keep the folder
+     structure, document versions, and email threads so the copy still resembles
+     the matter as I worked on it.
+
+     Replace identifying names, aliases, addresses, email domains, phone numbers,
+     matter numbers, and distinctive details with consistent fictional equivalents.
+     Check folder and file names, Word comments and tracked changes, email headers
+     and quoted replies, and attachments. Preserve the roles, relationships,
+     timelines, and document differences that affect the legal analysis. Flag
+     anything you can’t process or can’t safely change without altering the assignment.
+
+     Before finishing, search the output for original identifiers. Keep any
+     replacement list outside the output folder and give me a short list of items
+     I should review.
+     ```
+
+   - **Prompt 2 — Audit the de-identified copy**
+
+     ```text
+     Review [de-identified folder] as a second pass. Look for details that could
+     still identify the client, people, or matter, including combinations of
+     otherwise ordinary facts. Check filenames, document text and metadata, email
+     headers and quoted replies, and attachments. Also flag inconsistent fictional
+     names and files or fields you couldn’t inspect.
+
+     For each finding, give me the file, the location, and a suggested fix so I can
+     review it myself.
+     ```
+
 3. **Find recurring assignments.**
 
    - Look for the kinds of requests that come up across matters. Pick a mix of routine work and harder cases where mistakes would matter.
