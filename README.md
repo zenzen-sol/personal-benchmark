@@ -3,7 +3,7 @@
 ## Assumptions
 
 - The benchmark reflects one lawyer’s actual work and can be used in any practice area.
-- The best starting materials are matter folders with .docx files and .eml (saved emails).
+- The best starting materials are matter folders with .docx and .pdf files, and .eml (saved emails).
 - If you have a playbook or other extrinsic guidance that summarizes your preferences, that's helpful, but not strictly necessary.
 
 ## Steps
