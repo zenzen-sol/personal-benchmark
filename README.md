@@ -62,9 +62,12 @@
    - Think about questions that clients ask you. What's the current status? What are the top open issues? What's our liability exposure? What are the next steps? This can help you find the right examples to test.
    - We're going to use one or more of these examples to test the performance of the AI models. In the next step, we're going to establish a "correct" answer to these example questions.
 
-4. **Create reusable tests.**
+4. **Create reusable tests.** Turn each example into a specific question with an answer you can check item by item. For example, “List the parties to signed agreements in this matter. Give me one row per party with its name, role, and the document that establishes it.”
 
-   - Save each request and its starting materials. Use the original work to write a short grading checklist that allows defensible answers and identifies material errors. Keep the checklist and original answer out of the test inputs.
+   - **Say what counts.** In the party example, count people and organizations bound in their own name. A company’s short name is fine if it clearly identifies the same party.
+   - **Make a short answer key for each matter.** Write down the entries you expect and where you found them. You can ask a capable model to draft the list, then check it yourself. If two answers are defensible, write down what would make either acceptable.
+   - **Decide how you’ll score it before you run it.** For a list, tally what the model got right, what it missed, and what it added incorrectly. Flag material mistakes, such as putting your client on the wrong side of a deal.
+   - **Save the question and the files each model will get.** Keep the answer key for your own review.
 
 5. **Run the same tests across workflows.**
 
