@@ -56,9 +56,10 @@
      review it myself.
      ```
 
-3. **Find recurring assignments.** Think of an example of something that comes up on nearly every matter you work on. One easy example is identifying the key players in a matter. Another might be cataloging all the citations in a matter, or all the obligations in a matter, or building a timeline of key events in a matter. We're going to use one or more of these examples to test the performance of the AI models, so choose something that you actually care about in your work. In the next step, we're going to establish a "correct" answer to these example questions.
+3. **Find recurring assignments.** Think of an example of something that comes up on nearly every matter you work on. One easy example is identifying the key players in a matter. Another might be cataloging all the citations in a matter, or all the obligations in a matter, or building a timeline of key events in a matter.
 
-   - Look for the kinds of requests that come up across matters. Pick a mix of routine work and harder cases where mistakes would matter.
+   - Think about questions that clients ask you. What's the current status? What are the top open issues? What's our liability exposure? What are the next steps? This can help you find the right examples to test.
+   - We're going to use one or more of these examples to test the performance of the AI models, so choose something that you actually care about in your work. In the next step, we're going to establish a "correct" answer to these example questions.
 
 4. **Create reusable tests.**
 
