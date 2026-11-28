@@ -56,10 +56,10 @@
      review it myself.
      ```
 
-3. **Find recurring assignments.** Think of an example of something that comes up on nearly every matter you work on. One easy example is identifying the key players in a matter. Another might be cataloging all the citations in a matter, or all the obligations in a matter, or building a timeline of key events in a matter.
+3. **Find recurring assignments.** In order to establish a baseline to compare new models against, we need to choose some realistic examples of stuff that actually comes up during your work, and that lends itself to a "correct" answer. It's OK if the correctness of the answer is subjective, though. After all, this benchmark is testing whether the model does what *you* want it to.
 
    - Think about questions that clients ask you. What's the current status? What are the top open issues? What's our liability exposure? What are the next steps? This can help you find the right examples to test.
-   - We're going to use one or more of these examples to test the performance of the AI models, so choose something that you actually care about in your work. In the next step, we're going to establish a "correct" answer to these example questions.
+   - We're going to use one or more of these examples to test the performance of the AI models. In the next step, we're going to establish a "correct" answer to these example questions.
 
 4. **Create reusable tests.**
 
