@@ -15,9 +15,12 @@
    - For emails, if your AI agent is already able to access your work email, ask it to pull all the messages relating to one of your example matters, and save them as .eml files in an `Emails` subfolder inside the benchmark copy of your matter folder. If your AI agent isn't connected to your email, just do it manually: search your email for the matter and/or the people you worked with, and save the emails into your benchmark matter folder.
    - When you're done, you should have around 20-30 copies of your original matter folders set aside, with some relevant emails saved into each one. This is going to be the sample set that we use to evaluate each new model.
 
-2. **De-identify the materials.**
+2. **De-identify the materials.** While maybe not strictly necessary depending on your AI setup, de-identifying your sample matters is a best practice and reduces the surface area for unwanted exposure of client secrets.
 
-   - Use consistent fictional names across documents and emails. Preserve facts that affect the legal analysis. Review the finished copies and use only providers approved to handle them.
+   - Keep in mind that this is a personal benchmark, intended for your eyes only, so the main concern is what the AI platform that runs the benchmark is going to see. In my opinion, it's worth taking some time to try to get this step right. The goal isn't to make it impossible to re-identify the source materials, but you want to make a serious effort to obscure the names, places, and other specifics for your own peace of mind.
+   - I've had a lot of success giving the de-identification task to one of the more capable models (e.g., GPT-6.1 Sol Extra High or Claude Opus 5.5 Extra High, at the time of publication).
+   - You want the AI agent to make a de-identified copy of each of your benchmark folders. When you're done, you should have your original working folders, the second copies of those folders that you selected for your benchmark with the emails added to them, and a third copy of each benchmark folder after it has been de-identified.
+   - If you ask a capable model to copy and de-identify the folders, it should do a decent job. If you want to be more thorough, use another AI platform to audit the de-identified folders. If you don't have another AI account, just start a new chat session in your AI account and ask that session to audit the other chat session's work. Keep going until you're comfortable that it caught everything you care about.
 
 3. **Find recurring assignments.**
 
