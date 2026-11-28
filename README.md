@@ -4,7 +4,6 @@
 
 - The benchmark reflects one lawyer’s actual work and can be used in any practice area.
 - The starting materials are matter folders and email. A task inventory or playbook is optional.
-- The planned harness will guide setup for Claude CLI, Codex CLI, or Vercel AI Gateway and support testing single models and combinations of models.
 
 ## Steps
 
