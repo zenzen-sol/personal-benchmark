@@ -5,6 +5,7 @@
 - The benchmark reflects one lawyer’s actual work and can be used in any practice area.
 - The best starting materials are matter folders with .docx and .pdf files, and .eml (saved emails).
 - If you have a playbook or other extrinsic guidance that summarizes your preferences, that's helpful, but not strictly necessary.
+- You're using an AI platform that you already trust with live client information. I'll let you determine what standards apply there. My 2¢ is that a business plan for Claude or ChatGPT is probably OK, but that isn't legal advice and I can't and don't want to make that call for you.
 
 ## Steps
 
