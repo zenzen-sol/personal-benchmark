@@ -47,6 +47,10 @@
    - If you want to run many tests in one go, give this prompt to an AI assistant that can build and run software on your computer. [Build a benchmark runner](prompts/build-benchmark-runner.txt)
    - By the end of this step, you should have the answers to the same tests from each model in one place, ready to check against your answer keys. Record any runs that failed so you can account for them when you compare results.
 
-6. **Decide what to use.**
+6. **Decide what to use.** Look at how each setup did on each kind of work you tested. A model that saves you time on one task may need a lot of checking on another.
 
-   - Compare material errors, how much revision was needed, and total lawyer time against the usual process. Decide which tasks each workflow suits and what review it needs. Rerun the tests when models change and add cases as the lawyer’s work evolves.
+   - Check the replies against your answer keys. Mark what each model got right, what it missed, and what it added without support. Note mistakes that would change your advice or next steps, and keep track of any tests it couldn’t finish. Look at how it handled your ordinary matters as well as the hard ones.
+   - Compare the time and cost of getting to an answer you’d use. Count the time you spent setting up the run, checking the answer, and fixing it. Compare that with how you usually do the work, and include any model fee you can see. If two setups are close, repeat a few of the same tests and see whether the difference holds up.
+   - When you try a new model or runner, use the same saved questions, files, and answer keys. Add the results to your existing log with the date, model, runner, and settings. To see what difference a new runner makes, try the same model in both. To see what difference a new model makes, use the same runner and settings where you can.
+   - If you correct an answer key, note what changed and use the corrected key to check the replies you already saved. If you change a question or the files a model sees, save it as a new version of the test and rerun that test on the models you still want to compare.
+   - Add tests as new kinds of work come up and set aside ones you no longer need. By the end of each round, write down which setup you’d use for each task and what you’d still check yourself.
