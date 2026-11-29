@@ -9,6 +9,14 @@ If the packet contains later work or the answer itself through hindsight,
 flag the specific file or passage so I can fix the packet first. Base the
 key only on information the model is supposed to have at that point.
 
+Before drafting, check each question. Tell me whether these files
+support one answer that two careful lawyers would agree on, and whether
+the question says what shape the answer should take, such as a date, an
+amount, yes or no with the clause, or a list with the same details for
+each item. If it asks more than one thing or invites an open-ended
+assessment, propose a tighter version I could grade in a few minutes,
+and wait for me to accept it or keep mine.
+
 For each applicable question, write the finding or conclusion, one point
 per line. Cite the exact file and page, clause, or email for each. If the
 sources conflict or are silent, state what a lawyer could conclude and
@@ -41,10 +49,11 @@ Mark proposed thresholds and judgment calls for my decision.
 
 Walk me through the draft one point at a time. For each point, state the
 finding, quote the passage that supports it with its location, and say
-why it matters to the question. Wait for me to approve, correct, or reject
-it before moving to the next point, and record my decision. After the
-last point, ask me what’s missing. Then walk me through the pass rule the
-same way.
+why it matters to the question. Keep each point specific enough that I
+can check it against the quoted passage in about a minute. Wait for me
+to approve, correct, or reject it before moving to the next point, and
+record my decision. After the last point, ask me what’s missing. Then
+walk me through the pass rule the same way.
 
 When we’re done, show me the approved key, the pass rule, and any
 unresolved questions. Save approved keys and grading notes outside the

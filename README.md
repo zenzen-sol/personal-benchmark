@@ -50,19 +50,27 @@ Before you start, multiply your matters by your questions. That's how many answe
    - [Prompt 1: Make a de-identified copy](prompts/de-identify-matter.txt)
    - [Prompt 2: Audit the de-identified copy](prompts/audit-de-identification.txt)
 
-3. **Choose the assignments.** Pick work that comes up again and again in your practice and that you can check against the files.
+3. **Choose the assignments.** Pick work that comes up again and again in your practice. The best test questions have an answer you can check against the files in a few minutes, and that two lawyers who know the matter would agree on.
 
-   - Think about questions that clients ask you. What's the current status? What are the top open issues? What's our liability exposure? What are the next steps?
-   - If drafting is a big part of your work, include at least one drafting task, such as marking up a contract against your usual positions or drafting a client email on the open points. There's no single right answer, so you'll score it against a checklist of what the draft must and must not do. A playbook is a natural source for that checklist.
-   - It's OK if the correctness of the answer is subjective. This benchmark is testing whether the model does what *you* want it to.
+   - Start from questions clients ask you, then tighten each one until it has a definite answer:
+     - Instead of "What's our liability exposure?", ask "What is the cap on Seller's liability, what is carved out of it, and which clause says so?"
+     - Instead of "What's the status?", ask "Which points raised in the term sheet are still unresolved, and who owes the next turn on each?"
+     - Instead of "What are the next steps?", ask "List every deadline in the next 60 days, with its date, the party it binds, and the file it comes from."
+     - Instead of "Can we get out of this?", ask "Can Buyer terminate for convenience? Answer yes or no, cite the clause, and give the notice period."
+   - Say in the question what the answer should look like: a date, an amount, yes or no with the clause, or a list where every item has the same details. That shape becomes your answer key, and grading becomes checking each item.
+   - Ask one thing per question. "Identify the risks and recommend changes" is two tests.
+   - For your hard matters, look for questions with a trap that a careless reader falls into: a later email that changes a term, a defined term that narrows a clause, or a deadline that runs from a different event than you'd expect. These still have one right answer, so they're still easy to grade. The [sample benchmark](examples/sample-benchmark) has two examples.
+   - If drafting is a big part of your work, include one drafting task, such as marking up a contract against your usual positions or drafting a client email on the open points. There's no single right answer, so you'll score it against a checklist of what the draft must and must not do. A playbook is a natural source for that checklist. Keep drafting and other open-ended tasks to one or two, because they take the longest to grade.
+   - Your preferences count. If you'd only accept an answer that takes your usual position, write that position down so it can be checked.
    - Pick tasks you can use on several of your sample matters. You should end up with 2 or 3 tasks on the manual track and up to 10 on the automated track.
 
 4. **Write the answer keys.** For each task and each matter where it applies, write down the answer you'd accept. Do this before you compare any models.
 
-   - Decide when the question would have come up, and build a packet with only what you had then. For "What's still open before signing?", the packet has the drafts and emails you had that day. A later "all issues resolved" email stays out. Check quoted threads, attachments, and tracked changes for later answers too.
+   - Decide when the question would have come up, and build a packet with only what you had then. For "Which points from the term sheet are still open?", the packet has the drafts and emails you had that day. A later "all issues resolved" email stays out. Check quoted threads, attachments, and tracked changes for later answers too.
    - Write down the facts or conclusions you'd expect a good answer to contain, one per line, with the file that supports each. For a list, write every item you expect and what counts as a match. For a drafting task, write what the draft must include and what it must not do. If the files support more than one answer, write down what else you'd accept.
    - Write a pass rule: what makes the answer good enough to use, and which mistakes would make you send it back. A model could find nine of ten parties and still miss the guarantor your client can collect from. If the files leave a question open, note when "we can't tell from these documents" is the right answer.
-   - You can have AI draft the key, one matter at a time, and walk you through it point by point: the finding, the passage that supports it, and why it matters. Approve, correct, or reject each point before moving on, and finish by asking yourself what's missing. Going point by point makes you check each answer against the files instead of approving a polished draft as a whole. [Draft an answer key](prompts/draft-answer-key.txt)
+   - You can have AI draft the key, one matter at a time, and walk you through it point by point: the finding, the passage that supports it, and why it matters. Approve, correct, or reject each point before moving on, and finish by asking yourself what's missing. Going point by point makes you check each answer against the files instead of approving a polished draft as a whole. The prompt first checks that the files support one answer to your question, and suggests tighter wording if they don't. [Draft an answer key](prompts/draft-answer-key.txt)
+   - If you can't approve a point in about a minute by reading the passage it cites, the point is too loose, or the question is. Tighten it before you move on.
    - Save the keys apart from the packets, where no model you're testing can reach them.
 
 5. **Run the tests.**
