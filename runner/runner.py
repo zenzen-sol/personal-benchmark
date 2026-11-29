@@ -103,15 +103,128 @@ def docx_inline(el, out):
     return out
 
 
-def docx_blocks(el, lines):
+def roman(n):
+    out = ""
+    for value, digits in ((1000, "m"), (900, "cm"), (500, "d"), (400, "cd"), (100, "c"), (90, "xc"), (50, "l"),
+                          (40, "xl"), (10, "x"), (9, "ix"), (5, "v"), (4, "iv"), (1, "i")):
+        out += digits * (n // value)
+        n %= value
+    return out
+
+
+NUMBER_FORMATS = {
+    "decimal": str,
+    "decimalZero": lambda n: f"{n:02d}",
+    "lowerLetter": lambda n: chr(97 + (n - 1) % 26) * ((n - 1) // 26 + 1),
+    "upperLetter": lambda n: chr(65 + (n - 1) % 26) * ((n - 1) // 26 + 1),
+    "lowerRoman": roman,
+    "upperRoman": lambda n: roman(n).upper(),
+    "none": lambda n: "",
+}
+
+
+def xml_val(el, child):
+    found = el.find(W + child) if el is not None else None
+    return found.get(W + "val") if found is not None else None
+
+
+class DocxNumbering:
+    """Works out the numbers Word draws for automatically numbered paragraphs, such as 6.2 or (a)."""
+
+    def __init__(self, z):
+        def part(name):
+            return ElementTree.fromstring(z.read(name)) if name in z.namelist() else ElementTree.Element("none")
+
+        self.style_numpr, self.style_parent = {}, {}
+        for style in part("word/styles.xml").findall(W + "style"):
+            sid = style.get(W + "styleId")
+            self.style_parent[sid] = xml_val(style, "basedOn")
+            if (numpr := style.find(f"{W}pPr/{W}numPr")) is not None:
+                self.style_numpr[sid] = numpr
+        numbering = part("word/numbering.xml")
+        self.levels, links = {}, {}
+        for abstract in numbering.findall(W + "abstractNum"):
+            aid = abstract.get(W + "abstractNumId")
+            self.levels[aid] = {int(lvl.get(W + "ilvl")): lvl for lvl in abstract.findall(W + "lvl")}
+            links[aid] = xml_val(abstract, "numStyleLink")
+        self.nums = {}
+        for num in numbering.findall(W + "num"):
+            overrides = num.findall(W + "lvlOverride")
+            starts = {int(o.get(W + "ilvl")): int(xml_val(o, "startOverride"))
+                      for o in overrides if xml_val(o, "startOverride") is not None}
+            formats = {int(o.get(W + "ilvl")): o.find(W + "lvl") for o in overrides if o.find(W + "lvl") is not None}
+            self.nums[num.get(W + "numId")] = [xml_val(num, "abstractNumId"), starts, formats]
+        for entry in self.nums.values():
+            if (style := links.get(entry[0])) and (linked := xml_val(self.style_numpr.get(style), "numId")) in self.nums:
+                entry[0] = self.nums[linked][0]
+        self.counts, self.used = {}, set()
+
+    def levels_of(self, num_id):
+        aid, _, formats = self.nums[num_id]
+        return {**self.levels.get(aid, {}), **formats}
+
+    def numbering_of(self, paragraph):
+        ppr = paragraph.find(W + "pPr")
+        chain, styles, style = [ppr.find(W + "numPr") if ppr is not None else None], [], xml_val(ppr, "pStyle")
+        while style and style not in styles:
+            styles.append(style)
+            chain.append(self.style_numpr.get(style))
+            style = self.style_parent.get(style)
+
+        def inherited(name):
+            return next((v for v in (xml_val(numpr, name) for numpr in chain) if v is not None), None)
+
+        num_id, ilvl = inherited("numId"), inherited("ilvl")
+        if ilvl is None and num_id in self.nums:
+            ilvl = next((i for i, lvl in self.levels_of(num_id).items() if xml_val(lvl, "pStyle") in styles), 0)
+        return num_id, int(ilvl or 0)
+
+    def label(self, paragraph):
+        num_id, ilvl = self.numbering_of(paragraph)
+        if num_id not in self.nums:
+            return ""
+        aid, starts, _ = self.nums[num_id]
+        levels = self.levels_of(num_id)
+        if ilvl not in levels:
+            return ""
+
+        def start(i):
+            return starts[i] if i in starts else int(xml_val(levels.get(i), "start") or 1)
+
+        # Lists that share a definition share one count; a restart applies the first time its list is used.
+        counts = self.counts.setdefault(aid, {})
+        if num_id not in self.used:
+            self.used.add(num_id)
+            for i in [i for i in counts if starts and i >= min(starts)]:
+                del counts[i]
+        for deeper in [i for i in counts if i > ilvl]:
+            del counts[deeper]
+        counts[ilvl] = counts[ilvl] + 1 if ilvl in counts else start(ilvl)
+        lvl = levels[ilvl]
+        if xml_val(lvl, "numFmt") == "bullet":
+            return "•"
+        legal = lvl.find(W + "isLgl") is not None
+
+        def number(match):
+            i = int(match.group(1)) - 1
+            fmt = "decimal" if legal else xml_val(levels.get(i), "numFmt")
+            return NUMBER_FORMATS.get(fmt, str)(counts.get(i, start(i)))
+
+        return re.sub(r"%([1-9])", number, xml_val(lvl, "lvlText") or "").strip()
+
+
+def docx_blocks(el, lines, numbering=None):
     for child in el:
         if child.tag == W + "p":
-            lines.append("".join(docx_inline(child, [])))
+            label = numbering.label(child) if numbering else ""
+            text = "".join(docx_inline(child, []))
+            lines.append(f"{label} {text}" if label else text)
         elif child.tag == W + "tbl":
             for row in child.findall(W + "tr"):
-                lines.append("| " + " | ".join(" / ".join(docx_blocks(c, [])) for c in row.findall(W + "tc")) + " |")
+                cells = (" / ".join(docx_blocks(c, [], numbering)) for c in row.findall(W + "tc"))
+                lines.append("| " + " | ".join(cells) + " |")
         elif child.tag in (W + "sdt", W + "sdtContent", W + "body"):
-            docx_blocks(child, lines)
+            docx_blocks(child, lines, numbering)
     return lines
 
 
@@ -119,9 +232,7 @@ def docx_text(data):
     with zipfile.ZipFile(data) as z:
         names = z.namelist()
         body = ElementTree.fromstring(z.read("word/document.xml"))
-        parts, warnings = ["\n".join(docx_blocks(body, []))], []
-        if body.find(f".//{W}numPr") is not None:
-            warnings.append("uses automatic numbering; numbers Word draws on screen (like 6.2) are not in the text")
+        parts, warnings = ["\n".join(docx_blocks(body, [], DocxNumbering(z)))], []
         for name in sorted(n for n in names if re.fullmatch(r"word/(header|footer)\d*\.xml", n)):
             text = " ".join(docx_blocks(ElementTree.fromstring(z.read(name)), [])).strip()
             if text and f"[{Path(name).stem[:6]}: {text}]" not in parts:

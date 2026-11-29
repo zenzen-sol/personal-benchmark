@@ -101,7 +101,7 @@ Every route gets the same text: a two-sentence instruction to answer using only 
 
 The runner converts files to text itself, so every route reads the packet the same way. Some things don't survive that conversion:
 
-- Word tracked changes appear as `[inserted: ...]` and `[deleted: ...]`, and comments and footnotes are listed after the text. Clause numbers that Word generates automatically are not part of the text, so a draft that relies on automatic numbering loses them. `check` warns you when a document uses it.
+- Word tracked changes appear as `[inserted: ...]` and `[deleted: ...]`, and comments and footnotes are listed after the text. Clause numbers that Word generates automatically, such as 6.2 or (a), are added to the start of each paragraph, so a setup can cite them. Bullets appear as •.
 - PDFs need a text layer. A page without text is marked in the packet, and a PDF with no text at all can't be used until you run OCR on it.
 - Emails include the From, To, Cc, Date, and Subject lines, the plain-text body (or the HTML body as text), and the text of .docx, .pdf, .txt, .md, and forwarded .eml attachments. Images and other attachments are listed as not read.
 - Images inside documents are not read. Outlook .msg files are not supported, so save them as .eml first.
