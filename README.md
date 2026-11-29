@@ -66,7 +66,24 @@
 
    - Look at the documents and emails you’ll give the model. Write down the facts or conclusions you’d expect it to find, one per line. Note which file supports each point so you can check it later.
    - Mark which points the model has to get right. If the files support more than one answer, write down what else you’d accept.
-   - You can ask your AI to draft the list for you. Check it yourself and save it in a separate file to use when you review the models’ answers.
+   - You can ask your AI to draft the list for you. Use this prompt for one matter at a time and give it the same files you’ll use in the test. Check the draft yourself and save it in a separate file to use when you review the models’ answers.
+
+     ```text
+     Help me draft an answer key for this matter. Use only the files I give you.
+
+     For each question below, write the answer as a short list with one fact or
+     conclusion per line. State the actual finding on each line and tell me which
+     file and page, section, or email I can check to verify it.
+
+     If the files conflict or leave something unclear, describe the uncertainty.
+     If they support more than one answer, list the alternatives and what supports
+     each one. If a question doesn’t apply to this matter, say why.
+
+     End with anything you need me to check or decide before I use the answer key.
+
+     [Paste your questions here]
+     ```
+
    - Your goal is to have clear, measurable answers to each question for every matter you’ll test. When you read a model’s response, you should be able to tell, point by point, what it got right, what it got wrong, and what it left out.
 
 5. **Run the same tests across workflows.**
