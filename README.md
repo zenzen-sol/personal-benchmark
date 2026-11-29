@@ -9,7 +9,7 @@ Public leaderboards tell you how models do on someone else's tests. This guide h
 - The benchmark reflects one lawyer's actual work and can be used in any practice area.
 - The best starting materials are matter folders with .docx and .pdf files, and .eml (saved emails).
 - If you have a playbook or other guidance that summarizes your preferences, it's useful for drafting tests (step 3). It isn't required.
-- You're using an AI platform that you already trust with live client information. I'll let you determine what standards apply there. My 2¢ is that a business plan for Claude or ChatGPT is probably OK, but that isn't legal advice and I can't and don't want to make that call for you. ABA Formal Opinion 512 (July 2024) is a good starting point for the questions to ask.
+- You have an AI assistant, such as Claude or ChatGPT, on a platform you already trust with live client information. The guide calls it your assistant. I'll let you determine what standards apply there. My 2¢ is that a business plan for Claude or ChatGPT is probably OK, but that isn't legal advice and I can't and don't want to make that call for you. ABA Formal Opinion 512 (July 2024) is a good starting point for the questions to ask.
 - Check your firm's policies before you copy matter files out of your document management system or install software on a firm computer.
 
 ### Choose a track
@@ -17,7 +17,7 @@ Public leaderboards tell you how models do on someone else's tests. This guide h
 Steps 1 to 4 are the same for everyone. Step 5 has two tracks.
 
 - **Manual track.** You run each test yourself in a fresh chat and record the results in a spreadsheet. You need nothing beyond the chat apps you already use. Keep it small: about 6 matters and 2 or 3 questions.
-- **Automated track.** An AI coding assistant such as Claude Code or Codex uses the simple runner in this repo to run the tests and grade the answers on your computer. You can grow to 20 to 30 matters and rerun everything with one request. This track assumes you're comfortable installing software, or know someone who is, and that your firm allows it.
+- **Automated track.** Your assistant uses the simple runner in this repo to run the tests and grade the answers on your computer. This needs a version of your assistant that can run software, such as Claude Code or Codex. You can grow to 20 to 30 matters and rerun everything with one request. This track assumes you're comfortable installing software, or know someone who is, and that your firm allows it.
 
 Before you start, multiply your matters by your questions. That's how many answer keys you'll check and how many tests each setup runs. On the manual track, aim for about 15.
 
@@ -26,9 +26,12 @@ Before you start, multiply your matters by your questions. That's how many answe
 - **Packet:** the files a model gets for one test, limited to what you had when the question came up.
 - **Answer key:** the points you'd expect a good answer to contain, each tied to the file that supports it.
 - **Pass rule:** what makes an answer usable on the first try, and which mistakes make it unusable even when the rest is right.
-- **Setup:** a model plus the app or tool you use it through and its settings. The same model can do better or worse in different apps.
-- **Judge:** the one model you choose to grade answers against your keys. You check it against your own grades before relying on it.
-- **Runner:** the program the automated track uses to send tests to each setup, save the answers, and have the judge grade them.
+- **Assistant:** the AI you already use and trust with client files. It helps you build the benchmark: it de-identifies the files, drafts the answer keys with you, and writes the report. On the automated track, it also operates the runner. It sees everything, including your keys.
+- **Setup:** what you're testing, meaning a model plus the app or tool you use it through and its settings. The same model can do better or worse in different apps. A setup sees only the packet and the question.
+- **Judge:** the one model you choose to grade answers against your keys. You check it against your own grades before relying on it. It sees the question, the packet, the key, and one answer, but not which setup wrote it.
+- **Runner:** the program the automated track uses to send tests to each setup, save the answers, and have the judge grade them. It's a program, not another AI.
+
+One model can fill more than one role. Your assistant is often also your baseline setup, for example. Keep each role in its own fresh chat with memory turned off, so nothing one role has seen carries over to another. Your assistant has seen your keys, so if it answers a test in a chat that remembers them, the test isn't fair.
 
 ## Steps
 
@@ -37,14 +40,14 @@ Before you start, multiply your matters by your questions. That's how many answe
    - Start small. On the manual track, use about 6 matters, including 2 hard ones. On the automated track, start with 8 to 10 and grow toward 20 to 30 once everything works.
    - For each matter folder, keep the files in pretty much the same shape as you left them when you concluded the matter. You want this to represent a realistic scenario, even if it's messy.
    - I like to keep a clean separation, so I make a copy of the matter folders I'm going to use for my personal benchmark and store those apart from my real working folders. We're going to make some changes to the benchmark copies, and you don't want to corrupt your working folders.
-   - For emails, if your AI agent is already able to access your work email, ask it to pull all the messages relating to one of your example matters, and save them as .eml files in an `Emails` subfolder inside the benchmark copy of your matter folder. If your AI agent isn't connected to your email, just do it manually: search your email for the matter and/or the people you worked with, and save the emails into your benchmark matter folder.
+   - For emails, if your assistant can already access your work email, ask it to pull all the messages relating to one of your example matters, and save them as .eml files in an `Emails` subfolder inside the benchmark copy of your matter folder. If your assistant isn't connected to your email, just do it manually: search your email for the matter and/or the people you worked with, and save the emails into your benchmark matter folder.
    - Set one or two matters aside for trying out your questions and grading before the real comparison. Keep closely related matters together, so a second version of the same deal doesn't end up on both sides.
 
-2. **De-identify the materials.** You'll be sending these files to services you may not have vetted the way you vetted your main platform: other model providers, a gateway, chat apps you're trying out, and the judge. De-identifying limits what those services see. It doesn't limit what your main platform sees, because that platform reads the originals to de-identify them. Do this step on a platform you already trust with client files.
+2. **De-identify the materials.** You'll be sending these files to services you may not have vetted the way you vetted your assistant: other model providers, a gateway, chat apps you're trying out, and the judge. De-identifying limits what those services see. It doesn't limit what your assistant sees, because your assistant reads the originals to de-identify them. That's why this step belongs to your assistant and not to a service you're trying out.
 
    - The goal isn't to make re-identification impossible. A combination of ordinary facts can still point to a client, so check each service's terms on data retention and training before you send it anything. API terms can differ from the business-plan terms you rely on for chat.
    - I've had a lot of success giving this task to one of the more capable models (e.g., GPT-6.1 Sol Extra High or Claude Opus 5.5 Extra High, as of November 2026).
-   - Have the model make a de-identified copy of each benchmark folder. Then have a separate chat session, or another platform, audit the copy. Keep going until you're comfortable that it caught everything you care about.
+   - Have your assistant make a de-identified copy of each benchmark folder. Then have it audit the copy in a separate chat, or use another platform you trust with client files. Keep going until you're comfortable that it caught everything you care about.
    - Check that the copies still support the same legal conclusions. Changing two company names to the same fictional name, for example, can change the answer to a party-extraction test. Keep governing law, jurisdiction, amounts and the order of dates unless they identify the matter. If they do, change them in a way that doesn't change the answer.
    - You'll end up with three versions of each matter: your working folder, the benchmark copy with emails added, and the de-identified copy. The middle copy holds raw client files outside their usual home. Keep it only as long as you need it to fix de-identification problems, and store it where your firm's records policy allows.
    - [Prompt 1: Make a de-identified copy](prompts/de-identify-matter.txt)
@@ -64,7 +67,7 @@ Before you start, multiply your matters by your questions. That's how many answe
    - Your preferences count. If you'd only accept an answer that takes your usual position, write that position down so it can be checked.
    - Pick tasks you can use on several of your sample matters. You should end up with 2 or 3 tasks on the manual track and up to 10 on the automated track.
 
-4. **Write the answer keys with your assistant.** For each task and each matter where it applies, work with your AI assistant to write down the answer you'd accept. Do this before you compare any models.
+4. **Write the answer keys with your assistant.** For each task and each matter where it applies, work with your assistant to write down the answer you'd accept. Do this before you compare any models.
 
    - Make sure the packet doesn't give away the answer. A common mistake is including something written after the question came up, such as an "all issues resolved" email in a packet that asks which points from the term sheet are still open. The model then copies the answer instead of working it out. You don't have to hunt for these yourself. The answer key prompt has your assistant check each packet for anything that leaks the answer, including quoted threads, attachments, and tracked changes, and tell you which file to fix.
    - Give your assistant the packet, the question, and the answer key prompt, one matter at a time. It checks the packet for leaks, then checks that the files support one answer to your question and suggests tighter wording if they don't. Then it drafts the key and walks you through it point by point: the finding, the passage that supports it, and why it matters. Approve, correct, or reject each point before moving on. Going point by point makes you check each answer against the files instead of approving a polished draft as a whole. [Draft an answer key](prompts/draft-answer-key.txt)
@@ -81,7 +84,7 @@ Before you start, multiply your matters by your questions. That's how many answe
    - Use a setup you already work with as your baseline.
    - Choose one judge and stick with it. Where you can, pick a model from a different provider than the setups you mainly want to compare, because models tend to favor answers that sound like their own. Save the judge's model, settings, and grading instructions.
    - Check the judge before trusting it. On your tryout matters, grade a few answers yourself with the model names hidden. Include a plausible answer with a serious mistake if you have one. Have the judge grade the same answers. If it gives credit you wouldn't, tighten the rule and try it on another answer. Keep those graded answers and recheck the judge against them each round.
-   - Give every setup the same packet and question in a fresh chat, with memory, web search, and access to other work files turned off. If you also want to test an app's extra features, record what you turned on and treat it as a different setup. Keep answer keys, earlier answers, and later matter files out of reach.
+   - Give every setup the same packet and question in a fresh chat, with memory, web search, and access to other work files turned off. If you also want to test an app's extra features, record what you turned on and treat it as a different setup. Keep answer keys, earlier answers, and later matter files out of reach. This matters most when your assistant is also a setup, because it has seen your keys.
    - Decide your limits on time and retries before you start. Count the first attempt, including failures.
 
    **Manual track**
@@ -93,7 +96,7 @@ Before you start, multiply your matters by your questions. That's how many answe
 
    **Automated track**
 
-   - This repo includes a simple runner. It sends each test to the setups you name, has your judge grade every answer, and writes the same scoresheet as the manual track. Use an assistant that can run software on your computer, such as Claude Code or Codex, and ask it to set up the runner with your benchmark folder and walk you through it. Try it on the sample benchmark first. [Runner instructions](runner/README.md) · [Sample benchmark](examples/sample-benchmark)
+   - This repo includes a simple runner. It sends each test to the setups you name, has your judge grade every answer, and writes the same scoresheet as the manual track. Ask your assistant to set up the runner with your benchmark folder and walk you through it. Use a version of your assistant that can run software on your computer, such as Claude Code or Codex. Try it on the sample benchmark first. [Runner instructions](runner/README.md) · [Sample benchmark](examples/sample-benchmark)
    - The runner can reach models three ways. Through Claude Code or Codex, it uses the subscription you already have, with no API key. Through Vercel AI Gateway, one API key reaches models from many providers.
    - If you want more than the simple runner does, such as a setup screen or a full HTML report, give your assistant these prompts and have it build a fuller app. It can also connect to other platforms, such as Google Antigravity CLI or the Gemini API. [Build a benchmark runner](prompts/build-benchmark-runner.txt) · [Report instructions](prompts/compile-benchmark-report.txt)
    - I recommend Vercel AI Gateway if you want access to models from several providers through one connection. It's a developer service with its own account, API key, and billing, and your files pass through Vercel as well as the model provider. [Vercel AI Gateway model catalog](https://vercel.com/ai-gateway/models)
@@ -102,7 +105,7 @@ Before you start, multiply your matters by your questions. That's how many answe
    - To check consistency without paying for every test several times, pick a few typical and hard tests in advance and run them the same number of times on each setup.
    - By the end of this step, you should be able to go back to your assistant and say, "Run my standard personal benchmark against model X." The runner uses the saved tests and your judge and updates your scoresheet.
 
-6. **Decide what to use.** Give the report prompt and your scoresheet to your main assistant. On the automated track, give it access to the runner's saved answers too, so it can check the evidence behind each grade. [Compile a benchmark report](prompts/compile-benchmark-report.txt)
+6. **Decide what to use.** Give the report prompt and your scoresheet to your assistant. On the automated track, give it access to the runner's saved answers too, so it can check the evidence behind each grade. [Compile a benchmark report](prompts/compile-benchmark-report.txt)
 
    - Start with "How often did I get a usable answer on the first try?" A setup that gives four excellent answers and times out on six of ten assignments delivered four usable answers out of ten. Then look at serious errors and at how each setup did on your hard matters. A test you never ran is a gap to fill before you pick a winner.
    - For list tasks, the report also shows how much of the correct list each setup found (recall) and how much of what it returned was right (precision). F1 combines the two. These numbers help explain a pass rate, but they rarely decide anything on their own.
