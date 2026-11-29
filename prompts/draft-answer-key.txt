@@ -5,9 +5,12 @@ usable. I’ll use both to score every setup on the same terms.
 Work on one of my existing de-identified benchmark matters. Ask where to
 find the matter, my questions, and the files a model will receive if you
 don’t have them. Establish when each assignment would have been given.
-If the packet contains later work or the answer itself through hindsight,
-flag the specific file or passage so I can fix the packet first. Base the
-key only on information the model is supposed to have at that point.
+Then check the packet for anything that would let a model answer without
+doing the work the question tests, such as a later email or draft
+(including quoted replies and attachments), a comment or tracked change
+made after that date, or a summary that states the conclusion. Flag the
+specific file or passage so I can fix the packet first. Base the key only
+on information the model is supposed to have at that point.
 
 Before drafting, check each question. Tell me whether these files
 support one answer that two careful lawyers would agree on, and whether
