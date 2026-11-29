@@ -12,10 +12,10 @@ key only on information the model is supposed to have at that point.
 Before drafting, check each question. Tell me whether these files
 support one answer that two careful lawyers would agree on, and whether
 the question says what shape the answer should take, such as a date, an
-amount, yes or no with the clause, or a list with the same details for
-each item. If it asks more than one thing or invites an open-ended
-assessment, propose a tighter version I could grade in a few minutes,
-and wait for me to accept it or keep mine.
+amount, a yes or no, or a list with the same details for each item. If
+it asks more than one thing or invites an open-ended assessment, propose
+a tighter version I could grade in a few minutes, and wait for me to
+accept it or keep mine.
 
 For each applicable question, write the finding or conclusion, one point
 per line. Cite the exact file and page, clause, or email for each. If the

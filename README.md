@@ -53,12 +53,12 @@ Before you start, multiply your matters by your questions. That's how many answe
 3. **Choose the assignments.** Pick work that comes up again and again in your practice. The best test questions have an answer you can check against the files in a few minutes, and that two lawyers who know the matter would agree on.
 
    - Start from questions clients ask you, then tighten each one until it has a definite answer:
-     - Instead of "What's our liability exposure?", ask "What is the cap on Seller's liability, what is carved out of it, and which clause says so?"
-     - Instead of "What's the status?", ask "Which points raised in the term sheet are still unresolved, and who owes the next turn on each?"
-     - Instead of "What are the next steps?", ask "List every deadline in the next 60 days, with its date, the party it binds, and the file it comes from."
-     - Instead of "Can we get out of this?", ask "Can Buyer terminate for convenience? Answer yes or no, cite the clause, and give the notice period."
-   - Say in the question what the answer should look like: a date, an amount, yes or no with the clause, or a list where every item has the same details. That shape becomes your answer key, and grading becomes checking each item.
-   - Ask one thing per question. "Identify the risks and recommend changes" is two tests.
+     - Instead of "What's our liability exposure?", ask questions like "What is the cap on Seller's liability?", "What exceptions apply to Seller's liability cap?", or "Which clauses address Seller's liability?"
+     - Instead of "What's the status?", ask "Which points raised in the term sheet are still unresolved?", "Who owes the next turn?", "What needs to happen before final signatures can be collected?", "Who needs to sign the final documents?", or "Is the contract finalized and signed by all parties?"
+     - Instead of "What are the next steps?", ask "List every deadline in the next 60 days, with its date and the party it binds."
+     - Instead of "Can we get out of this?", ask "Can Buyer terminate for convenience?" or "How much notice must Buyer give to terminate for convenience?"
+   - Say in the question what the answer should look like: a date, an amount, a yes or no, or a list where every item has the same details. That shape becomes your answer key, and grading becomes checking each item.
+   - Ask one thing per question. "Identify the risks and recommend changes" is two tests. A list counts as one thing when every item has the same details, and asking for the file or clause behind the answer doesn't count as a second question.
    - For your hard matters, look for questions with a trap that a careless reader falls into: a later email that changes a term, a defined term that narrows a clause, or a deadline that runs from a different event than you'd expect. These still have one right answer, so they're still easy to grade. The [sample benchmark](examples/sample-benchmark) has two examples.
    - If drafting is a big part of your work, include one drafting task, such as marking up a contract against your usual positions or drafting a client email on the open points. There's no single right answer, so you'll score it against a checklist of what the draft must and must not do. A playbook is a natural source for that checklist. Keep drafting and other open-ended tasks to one or two, because they take the longest to grade.
    - Your preferences count. If you'd only accept an answer that takes your usual position, write that position down so it can be checked.
