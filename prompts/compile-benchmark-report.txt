@@ -1,7 +1,9 @@
 Score my saved benchmark runs and compile a report I can use to choose
 a model or setup for each kind of work. Use the questions, record of files
-sent, checked answer keys, saved replies, and run log I provide. Use any
-source files I supply to verify disputed points.
+sent, checked answer keys, saved replies, and run log I provide. If anything
+you need to match or score the tests is missing or inaccessible, ask me to
+provide it as an attachment or in a folder you can access. Use any source
+files I supply to verify disputed points.
 
 1. Match runs by matter, task, exact question, and version of the files
    each model received. Use the same answer key for every setup on each
@@ -73,5 +75,3 @@ source files I supply to verify disputed points.
    findings. Check that the totals in the report agree with the detailed
    scores. Save a standalone HTML report and a CSV of the scored details.
    If you can’t save files, present the report and scored details here.
-
-[Attach the benchmark materials or enter the folder path]

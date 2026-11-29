@@ -1,7 +1,9 @@
-Work on one matter at a time. Read the benchmark copy at [source folder]
-and write the de-identified version to [output folder]. Keep the folder
-structure, document versions, and email threads so the copy still resembles
-the matter as I worked on it.
+Work on one matter at a time. Make a de-identified copy of the benchmark
+matter I give you. If you can’t access the source files, ask me to share the
+folder or attach the files. If you need a destination and I haven’t given
+you one, ask me where to save the copy. Keep the folder structure, document
+versions, and email threads so the copy still resembles the matter as I
+worked on it.
 
 Replace identifying names, aliases, addresses, email domains, phone numbers,
 matter numbers, and distinctive details with consistent fictional equivalents.

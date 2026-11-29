@@ -1,6 +1,8 @@
 Help me draft an answer key for this matter. Use only the files I give you.
+If you don’t have the matter files or my benchmark questions, ask me for
+what’s missing before drafting.
 
-For each question below, write the answer as a short list with one fact or
+For each question I give you, write the answer as a short list with one fact or
 conclusion per line. State the actual finding on each line and tell me which
 file and page, section, or email I can check to verify it.
 
@@ -9,5 +11,3 @@ If they support more than one answer, list the alternatives and what supports
 each one. If a question doesn’t apply to this matter, say why.
 
 End with anything you need me to check or decide before I use the answer key.
-
-[Paste your questions here]

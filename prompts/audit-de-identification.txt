@@ -1,6 +1,7 @@
-Review [de-identified folder] as a second pass. Look for details that could
-still identify the client, people, or matter, including combinations of
-otherwise ordinary facts. Check filenames, document text and metadata, email
+Review the de-identified matter files I give you as a second pass. If you
+don’t have access to those files, ask me to share the folder or attach the
+files. Look for details that could still identify the client, people, or
+matter, including combinations of otherwise ordinary facts. Check filenames, document text and metadata, email
 headers and quoted replies, and attachments. Also flag inconsistent fictional
 names and files or fields you couldn’t inspect.
 

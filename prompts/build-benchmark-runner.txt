@@ -2,7 +2,8 @@ Build a small app I can run on my computer to compare AI models on my
 legal work. I have folders of de-identified matters, a list of questions,
 and answers I’ve checked. I want to choose models, run the same tests on
 each, and review all the results in one place. Walk me through setup in
-plain language.
+plain language. Check what’s available to you first, then ask me for any
+information you still need to build or set up the app.
 
 1. Let me choose my benchmark folder and set up a test by picking a matter,
    entering a question, selecting the files for the model to read, and
