@@ -10,7 +10,7 @@ You can hand this repo to your AI assistant and ask it to help you build your be
 
 - The benchmark reflects one lawyer's actual work and can be used in any practice area.
 - The best starting materials are matter folders with .docx and .pdf files, and .eml (saved emails).
-- If you have a playbook or other guidance that summarizes your preferences, it's useful for drafting tests (step 3). It isn't required.
+- If you have a playbook or other guidance that summarizes your preferences, it's useful for drafting tests but it isn't required.
 - You have an AI assistant, such as Claude or ChatGPT, on a platform you already trust with live client information. I'll let you determine what standards to apply there. This guide isn't legal advice. ABA Formal Opinion 512 (July 2024) is a good starting point for the questions to ask.
 - Check your firm's policies before you copy matter files out of your document management system or install software on a firm computer.
 
