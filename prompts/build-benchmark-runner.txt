@@ -1,0 +1,38 @@
+Build a small app I can run on my computer to compare AI models on my
+legal work. I have folders of de-identified matters, a list of questions,
+and answers I’ve checked. I want to choose models, run the same tests on
+each, and review all the results in one place. Walk me through setup in
+plain language.
+
+1. Let me choose my benchmark folder and set up a test by picking a matter,
+   entering a question, selecting the files for the model to read, and
+   saving my answer key. Support DOCX files, searchable PDFs, and saved
+   emails (.eml). Prepare the same readable inputs for every model, with
+   enough source information to check citations. Show me any file or
+   attachment the app couldn’t read before I run that test.
+
+2. Help me connect Claude Code CLI, Codex CLI, or Vercel AI Gateway. Let me
+   start with whichever one I already have and add others later. Check
+   current provider documentation for supported sign-in, model selection,
+   and unattended runs. Use existing sign-ins where supported and keep any
+   API key in local credential storage or an environment variable.
+
+3. Let me choose the tests and models and run them in a batch. Start each
+   test in a fresh session with the saved question and the selected files.
+   Keep the answer key and other matters outside the files the model can
+   access. Save the inputs used so I can repeat the test with a new model
+   later. If I choose a second model to review a draft, save both answers
+   and record which model did each step.
+
+4. Save the full answers, model and settings, date, elapsed time, cost
+   when reported, and failures in one place. Let me retry failed runs and
+   keep earlier results. Let me paste in answers from Claude or ChatGPT
+   chats so I can compare those too. Show each answer next to my answer
+   key and let me mark what it got right, got wrong, or missed. Give me a
+   summary by model and task that I can export to a spreadsheet.
+
+Store the benchmark files, answer keys, and results locally outside the
+app’s source repository. Use fictional matters to test the setup. Verify
+that a test runs end to end, the model receives only the selected inputs,
+and I can find and review the saved result. Show me how to start the app
+and which model connections you verified.

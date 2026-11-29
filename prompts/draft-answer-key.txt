@@ -1,0 +1,13 @@
+Help me draft an answer key for this matter. Use only the files I give you.
+
+For each question below, write the answer as a short list with one fact or
+conclusion per line. State the actual finding on each line and tell me which
+file and page, section, or email I can check to verify it.
+
+If the files conflict or leave something unclear, describe the uncertainty.
+If they support more than one answer, list the alternatives and what supports
+each one. If a question doesn’t apply to this matter, say why.
+
+End with anything you need me to check or decide before I use the answer key.
+
+[Paste your questions here]

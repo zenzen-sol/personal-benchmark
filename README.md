@@ -23,38 +23,8 @@
    - You want the AI agent to make a de-identified copy of each of your benchmark folders. When you're done, you should have your original working folders, the second copies of those folders that you selected for your benchmark with the emails added to them, and a third copy of each benchmark folder after it has been de-identified.
    - If you ask a capable model to copy and de-identify the folders, it should do a decent job. If you want to be more thorough, use another AI platform to audit the de-identified folders. If you don't have another AI account, just start a new chat session in your AI account and ask that session to audit the other chat session's work. Keep going until you're comfortable that it caught everything you care about.
 
-   - **Prompt 1 — Make a de-identified copy**
-
-     ```text
-     Work on one matter at a time. Read the benchmark copy at [source folder]
-     and write the de-identified version to [output folder]. Keep the folder
-     structure, document versions, and email threads so the copy still resembles
-     the matter as I worked on it.
-
-     Replace identifying names, aliases, addresses, email domains, phone numbers,
-     matter numbers, and distinctive details with consistent fictional equivalents.
-     Check folder and file names, Word comments and tracked changes, email headers
-     and quoted replies, and attachments. Preserve the roles, relationships,
-     timelines, and document differences that affect the legal analysis. Flag
-     anything you can’t process or can’t safely change without altering the assignment.
-
-     Before finishing, search the output for original identifiers. Keep any
-     replacement list outside the output folder and give me a short list of items
-     I should review.
-     ```
-
-   - **Prompt 2 — Audit the de-identified copy**
-
-     ```text
-     Review [de-identified folder] as a second pass. Look for details that could
-     still identify the client, people, or matter, including combinations of
-     otherwise ordinary facts. Check filenames, document text and metadata, email
-     headers and quoted replies, and attachments. Also flag inconsistent fictional
-     names and files or fields you couldn’t inspect.
-
-     For each finding, give me the file, the location, and a suggested fix so I can
-     review it myself.
-     ```
+   - [Prompt 1 — Make a de-identified copy](prompts/de-identify-matter.txt)
+   - [Prompt 2 — Audit the de-identified copy](prompts/audit-de-identification.txt)
 
 3. **Find recurring assignments.** In order to establish a baseline to compare new models against, we need to choose some realistic examples of stuff that actually comes up during your work, and that lends itself to a "correct" answer.
 
@@ -66,24 +36,7 @@
 
    - Look at the documents and emails you’ll give the model. Write down the facts or conclusions you’d expect it to find, one per line. Note which file supports each point so you can check it later.
    - Mark which points the model has to get right. If the files support more than one answer, write down what else you’d accept.
-   - You can ask your AI to draft the list for you. Use this prompt for one matter at a time and give it the same files you’ll use in the test. Check the draft yourself and save it in a separate file to use when you review the models’ answers.
-
-     ```text
-     Help me draft an answer key for this matter. Use only the files I give you.
-
-     For each question below, write the answer as a short list with one fact or
-     conclusion per line. State the actual finding on each line and tell me which
-     file and page, section, or email I can check to verify it.
-
-     If the files conflict or leave something unclear, describe the uncertainty.
-     If they support more than one answer, list the alternatives and what supports
-     each one. If a question doesn’t apply to this matter, say why.
-
-     End with anything you need me to check or decide before I use the answer key.
-
-     [Paste your questions here]
-     ```
-
+   - You can ask your AI to draft the list for you. Use this prompt for one matter at a time and give it the same files you’ll use in the test. Check the draft yourself and save it in a separate file to use when you review the models’ answers. [Draft an answer key](prompts/draft-answer-key.txt)
    - Your goal is to have clear, measurable answers to each question for every matter you’ll test. When you read a model’s response, you should be able to tell, point by point, what it got right, what it got wrong, and what it left out.
 
 5. **Run the same tests across workflows.** Start with the AI platform you already use. If you’re on Claude or ChatGPT, use the model picker to choose two models available on your account. Comparing them on your own work is a good way to find the balance of answer quality, speed, and cost that suits you. [Choose a model in Claude](https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings) · [Choose a model in ChatGPT](https://help.openai.com/en/articles/20001354-gpt-6-and-other-models-in-chatgpt)
@@ -91,6 +44,7 @@
    - Keep one spreadsheet for all your runs. Use one row per matter, question, and model. Record the date, platform, model name, any settings or tools you used, how long the model took, and the cost if the platform shows it. Save the full answer and link to it from the row. If you’re on a subscription, note any usage limits you ran into.
    - Start a fresh chat for each run. Paste the exact question and give the model the same de-identified files you used to make the answer key. Keep the key for your review. If you need to convert a file into a format every model can read, use the same converted copy in each run.
    - If you want to try models from several providers, I recommend Vercel AI Gateway. It gives you access to many models through one service. Create an AI Gateway key in Vercel and use it with an app or agent that supports the Gateway and can read your test files. Save those answers in the same place as your Claude or ChatGPT results. [Vercel AI Gateway](https://vercel.com/ai-gateway) · [Set up an API key](https://vercel.com/docs/ai-gateway/authentication-and-byok)
+   - If you want to run many tests in one go, give this prompt to an AI assistant that can build and run software on your computer. [Build a benchmark runner](prompts/build-benchmark-runner.txt)
    - By the end of this step, you should have the answers to the same tests from each model in one place, ready to check against your answer keys. Record any runs that failed so you can account for them when you compare results.
 
 6. **Decide what to use.**
