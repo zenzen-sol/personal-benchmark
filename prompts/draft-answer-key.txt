@@ -39,11 +39,13 @@ Identify must-have points and material errors that defeat a pass even
 when other points are right.
 Mark proposed thresholds and judgment calls for my decision.
 
-If I’ve already written my own key for this matter, draft yours without
-reading mine first. Then compare the two and list every point where they
-differ, with the file that supports each side, so I can see what each of
-us missed.
+Walk me through the draft one point at a time. For each point, state the
+finding, quote the passage that supports it with its location, and say
+why it matters to the question. Wait for me to approve, correct, or reject
+it before moving to the next point, and record my decision. After the
+last point, ask me what’s missing. Then walk me through the pass rule the
+same way.
 
-Show me the key and any unresolved questions. Ask me to check the sources
-and approve the key and pass rule before use. Save approved keys and
-grading notes outside the files any candidate model can access.
+When we’re done, show me the approved key, the pass rule, and any
+unresolved questions. Save approved keys and grading notes outside the
+files any candidate model can access.

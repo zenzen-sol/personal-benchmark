@@ -28,4 +28,5 @@ it for me instead of deciding it yourself.
 
 End with one line I can paste into my scoresheet, in this order: pass or
 fail, serious error yes or no, number correct, number wrong, number missed,
-and a short note.
+and a short note. If a problem with the key decides the grade, write flag
+in place of pass or fail and say in the note what I need to fix.

@@ -17,7 +17,7 @@ Public leaderboards tell you how models do on someone else's tests. This guide h
 Steps 1 to 4 are the same for everyone. Step 5 has two tracks.
 
 - **Manual track.** You run each test yourself in a fresh chat and record the results in a spreadsheet. You need nothing beyond the chat apps you already use. Keep it small: about 6 matters and 2 or 3 questions.
-- **Automated track.** An AI coding assistant such as Claude Code or Codex builds a small app on your computer that runs the tests and writes the report. You can grow to 20 to 30 matters and rerun everything with one request. This track assumes you're comfortable installing software and managing an API key, or know someone who is.
+- **Automated track.** An AI coding assistant such as Claude Code or Codex uses the simple runner in this repo to run the tests and grade the answers on your computer. You can grow to 20 to 30 matters and rerun everything with one request. This track assumes you're comfortable installing software, or know someone who is, and that your firm allows it.
 
 Before you start, multiply your matters by your questions. That's how many answer keys you'll check and how many tests each setup runs. On the manual track, aim for about 15.
 
@@ -28,7 +28,7 @@ Before you start, multiply your matters by your questions. That's how many answe
 - **Pass rule:** what makes an answer usable on the first try, and which mistakes make it unusable even when the rest is right.
 - **Setup:** a model plus the app or tool you use it through and its settings. The same model can do better or worse in different apps.
 - **Judge:** the one model you choose to grade answers against your keys. You check it against your own grades before relying on it.
-- **Runner:** the app the automated track builds to send tests to each setup and save the results.
+- **Runner:** the program the automated track uses to send tests to each setup, save the answers, and have the judge grade them.
 
 ## Steps
 
@@ -62,7 +62,7 @@ Before you start, multiply your matters by your questions. That's how many answe
    - Decide when the question would have come up, and build a packet with only what you had then. For "What's still open before signing?", the packet has the drafts and emails you had that day. A later "all issues resolved" email stays out. Check quoted threads, attachments, and tracked changes for later answers too.
    - Write down the facts or conclusions you'd expect a good answer to contain, one per line, with the file that supports each. For a list, write every item you expect and what counts as a match. For a drafting task, write what the draft must include and what it must not do. If the files support more than one answer, write down what else you'd accept.
    - Write a pass rule: what makes the answer good enough to use, and which mistakes would make you send it back. A model could find nine of ten parties and still miss the guarantor your client can collect from. If the files leave a question open, note when "we can't tell from these documents" is the right answer.
-   - Write the first two or three keys yourself before you ask AI for help. Then have it draft keys for those same matters and compare. You'll see what it tends to miss, and you won't just be approving a polished draft. After that, use the prompt one matter at a time and check each draft against the files. [Draft an answer key](prompts/draft-answer-key.txt)
+   - You can have AI draft the key, one matter at a time, and walk you through it point by point: the finding, the passage that supports it, and why it matters. Approve, correct, or reject each point before moving on, and finish by asking yourself what's missing. Going point by point makes you check each answer against the files instead of approving a polished draft as a whole. [Draft an answer key](prompts/draft-answer-key.txt)
    - Save the keys apart from the packets, where no model you're testing can reach them.
 
 5. **Run the tests.**
@@ -84,15 +84,16 @@ Before you start, multiply your matters by your questions. That's how many answe
 
    **Automated track**
 
-   - Use an assistant that can run software on your computer, such as Claude Code or Codex. Give it the runner and report prompts together. [Build a benchmark runner](prompts/build-benchmark-runner.txt) · [Report instructions](prompts/compile-benchmark-report.txt)
-   - The runner connects to the platform that serves the model you're testing. It can use tools such as Claude Code CLI, Codex CLI, Google Antigravity CLI, or the Gemini API.
+   - This repo includes a simple runner. It sends each test to the setups you name, has your judge grade every answer, and writes the same scoresheet as the manual track. Use an assistant that can run software on your computer, such as Claude Code or Codex, and ask it to set up the runner with your benchmark folder and walk you through it. Try it on the sample benchmark first. [Runner instructions](runner/README.md) · [Sample benchmark](examples/sample-benchmark)
+   - The runner can reach models three ways. Through Claude Code or Codex, it uses the subscription you already have, with no API key. Through Vercel AI Gateway, one API key reaches models from many providers.
+   - If you want more than the simple runner does, such as a setup screen or a full HTML report, give your assistant these prompts and have it build a fuller app. It can also connect to other platforms, such as Google Antigravity CLI or the Gemini API. [Build a benchmark runner](prompts/build-benchmark-runner.txt) · [Report instructions](prompts/compile-benchmark-report.txt)
    - I recommend Vercel AI Gateway if you want access to models from several providers through one connection. It's a developer service with its own account, API key, and billing, and your files pass through Vercel as well as the model provider. [Vercel AI Gateway model catalog](https://vercel.com/ai-gateway/models)
    - Microsoft 365 Copilot has a preview Chat API for users with the Copilot add-on. It needs an app registered in your firm's Microsoft account with read access to your mail, files, and chats, so expect to involve IT. Because it can search your real work data, it's also harder to keep the test clean. [Microsoft 365 Copilot Chat API](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/api/ai-services/chat/overview)
    - For chat apps the runner can't call, run the test by hand as on the manual track and import the answer into the runner. Your judge scores those answers too. [Gemini models](https://support.google.com/gemini/answer/18648722?hl=en) · [Microsoft Copilot conversation modes](https://support.microsoft.com/en-us/microsoft-365-copilot/conversation-modes-in-microsoft-copilot)
    - To check consistency without paying for every test several times, pick a few typical and hard tests in advance and run them the same number of times on each setup.
-   - By the end of this step, you should be able to go back to your assistant and say, "Run my standard personal benchmark against model X." The runner uses the saved tests and your judge, then gives you the comparison report.
+   - By the end of this step, you should be able to go back to your assistant and say, "Run my standard personal benchmark against model X." The runner uses the saved tests and your judge and updates your scoresheet.
 
-6. **Decide what to use.** On the automated track, the runner produces the report. On the manual track, give the report prompt and your scoresheet to your main assistant. [Compile a benchmark report](prompts/compile-benchmark-report.txt)
+6. **Decide what to use.** Give the report prompt and your scoresheet to your main assistant. On the automated track, give it access to the runner's saved answers too, so it can check the evidence behind each grade. [Compile a benchmark report](prompts/compile-benchmark-report.txt)
 
    - Start with "How often did I get a usable answer on the first try?" A setup that gives four excellent answers and times out on six of ten assignments delivered four usable answers out of ten. Then look at serious errors and at how each setup did on your hard matters. A test you never ran is a gap to fill before you pick a winner.
    - For list tasks, the report also shows how much of the correct list each setup found (recall) and how much of what it returned was right (precision). F1 combines the two. These numbers help explain a pass rate, but they rarely decide anything on their own.

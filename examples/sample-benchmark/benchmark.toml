@@ -1,0 +1,15 @@
+# Sample benchmark settings. Copy this folder outside the repository and edit the copy.
+# A setup string is "<route>:<model>". The routes are gateway, claude-cli, and codex-cli.
+
+# The one judge that grades every answer. Where you can, pick a model from a
+# different provider than the setups you mainly want to compare.
+judge = "claude-cli:opus"
+
+# How long one answer may take before it counts as a timeout.
+timeout_seconds = 600
+
+# Each setup has a short name (used for folder names) and a setup string.
+[setups]
+baseline = "claude-cli:sonnet"
+codex = "codex-cli:gpt-6.2-sol"
+# gateway-example = "gateway:openai/gpt-6-astra"
