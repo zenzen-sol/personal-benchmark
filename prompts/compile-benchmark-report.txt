@@ -1,0 +1,40 @@
+Score my saved benchmark runs and compile a report I can use to choose
+a model or setup for each kind of work. Use the questions, record of files
+sent, checked answer keys, saved replies, and run log I provide. Use any
+source files I supply to verify disputed points.
+
+1. Match runs by matter, question, and the version of the files the model
+   received. Use the same answer key for every setup on that test. For a
+   side-by-side quality comparison, use the same tests completed by every
+   setup in that comparison. Show how many tests were planned, completed,
+   failed, or couldn’t be matched. If there’s no common set to compare, say
+   which tests I need to rerun. If I haven’t specified which runs to compare,
+   use the first recorded attempt per setup and test. Show repeat runs
+   separately so I can see how much the scores varied.
+
+2. Score the replies against the answer keys, point by point. Credit
+   equivalent wording and any alternatives the key accepts. Mark required
+   points as right, wrong, missing, or unclear. Also flag unsupported
+   additions and mistakes that the key identifies as material. Give a short
+   reason for each finding and refer to the relevant part of the reply and
+   key or source. Flag likely gaps in a key for my attention and keep the
+   key as supplied. Use the same scoring rules for every setup.
+
+3. Put a short summary and a side-by-side table at the top of the report.
+   For each task, show how many required points each setup got right out
+   of the same total, along with material errors and run completion. Show
+   how many points were unclear and leave them out of the percentage on
+   the same basis for every setup. Show typical elapsed time and cost per
+   test where the run log supports a like-for-like comparison. Distinguish
+   actual charges from estimates and mark missing figures as unavailable.
+   Include ordinary and hard matters when they’re labeled. Explain where
+   the differences would matter in my work and which results were close.
+
+4. Include the scored details by matter and question so I can trace the
+   summary back to the replies. Highlight the important errors and close
+   calls with their evidence. Record the models, settings, test versions,
+   and scoring approach used. Save a standalone HTML report and a CSV of
+   the scored details. If you can’t save files, present the report and
+   scored details here.
+
+[Attach the benchmark materials or enter the folder path]
