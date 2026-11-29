@@ -34,7 +34,7 @@ Suggest a first round of 3 matters and 2 questions, which means 6 answer keys. T
 
 ## Practical details
 
-- **Keys and notes.** Save each approved key, with its pass rule, as `key.md` in its test folder (see runner/README.md). The runner never sends it to a setup. Keep your walk-through notes and the de-identification replacement lists in a `notes` folder inside the benchmark folder, outside `tests/`.
+- **Keys and notes.** Save each approved key, with its pass rule, as `key.md` in its test folder (see runner/README.md). The runner never sends it to a setup. Keep your walk-through notes in a `notes` folder inside the benchmark folder, outside `tests/`. Keep de-identification replacement lists with the raw matter copies, never in the benchmark folder, because they map the fictional names back to the real ones.
 - **Tryout first.** Tryout matters need keys too, because they're how the lawyer checks the judge. Run the tryout matter, have the lawyer grade those answers without knowing which setup wrote each one, compare with the judge, and fix the key or rule before running the other matters. In a first round of 3 matters, that means 6 keys, with 4 of them used for the comparison.
 - **File types.** The runner reads .docx, .pdf, .eml, .txt, and .md. For anything else (.msg, .doc, .xlsx, scanned PDFs, images), ask the lawyer before converting it: save as .eml, .docx, or .pdf, or run OCR. `check` lists each file it can't use.
 - **Routes.** Before proposing setups, find out which routes are available. `check` notes a route whose CLI isn't installed or whose gateway key isn't set, but it can't tell whether the lawyer is signed in or whether a model name works.
