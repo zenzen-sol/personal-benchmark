@@ -64,10 +64,10 @@
 
 4. **Create reusable tests.** The aim is to see whether each model can do a specific piece of your work to your standard. Decide what you’ll ask, what the model will have to work with, and what a good answer needs to get right. Set those terms before you compare models.
 
-   - **Write the request as you’d give it to a colleague.** Say who the answer is for, what they need from it, and what form it should take. Keep the scope small enough to check the answer point by point.
-   - **Choose the files the model will see.** Use de-identified copies of the materials you’d have when you ask the question. Save the exact request and those files so you can give every model the same assignment.
-   - **Make a short answer key for each matter.** List the points you expect a good answer to cover and where you can verify them. Note where you’d accept more than one answer. Use your past work as a starting point where it helps. If AI drafts the key, check it against the files yourself. Keep the key for your own review.
-   - **Decide how you’ll grade the answers.** Mark which points are essential and which mistakes would affect your advice or next steps. Use the same checklist for each model to record what it got right, what it missed, and what it added without support.
+   - Write the request as you’d give it to a colleague. Say who the answer is for, what they need from it, and what form it should take. Keep the scope small enough to check the answer point by point.
+   - Choose the files the model will see. Use de-identified copies of the materials you’d have when you ask the question. Save the exact request and those files so you can give every model the same assignment.
+   - Make a short answer key for each matter. List the points you expect a good answer to cover and where you can verify them. Note where you’d accept more than one answer. Use your past work as a starting point where it helps. If AI drafts the key, check it against the files yourself. Keep the key for your own review.
+   - Decide how you’ll grade the answers. Mark which points are essential and which mistakes would affect your advice or next steps. Use the same checklist for each model to record what it got right, what it missed, and what it added without support.
 
 5. **Run the same tests across workflows.**
 
