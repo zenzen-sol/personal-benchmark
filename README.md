@@ -86,9 +86,12 @@
 
    - Your goal is to have clear, measurable answers to each question for every matter you’ll test. When you read a model’s response, you should be able to tell, point by point, what it got right, what it got wrong, and what it left out.
 
-5. **Run the same tests across workflows.**
+5. **Run the same tests across workflows.** Start with the AI platform you already use. If you’re on Claude or ChatGPT, use the model picker to choose two models available on your account. Comparing them on your own work is a good way to find the balance of answer quality, speed, and cost that suits you. [Choose a model in Claude](https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings) · [Choose a model in ChatGPT](https://help.openai.com/en/articles/20001354-gpt-6-and-other-models-in-chatgpt)
 
-   - Give each model or combination the same assignments and materials. Record the model versions, settings, and tools used.
+   - Keep one spreadsheet for all your runs. Use one row per matter, question, and model. Record the date, platform, model name, any settings or tools you used, how long the model took, and the cost if the platform shows it. Save the full answer and link to it from the row. If you’re on a subscription, note any usage limits you ran into.
+   - Start a fresh chat for each run. Paste the exact question and give the model the same de-identified files you used to make the answer key. Keep the key for your review. If you need to convert a file into a format every model can read, use the same converted copy in each run.
+   - If you want to try models from several providers, I recommend Vercel AI Gateway. It gives you access to many models through one service. Create an AI Gateway key in Vercel and use it with an app or agent that supports the Gateway and can read your test files. Save those answers in the same place as your Claude or ChatGPT results. [Vercel AI Gateway](https://vercel.com/ai-gateway) · [Set up an API key](https://vercel.com/docs/ai-gateway/authentication-and-byok)
+   - By the end of this step, you should have the answers to the same tests from each model in one place, ready to check against your answer keys. Record any runs that failed so you can account for them when you compare results.
 
 6. **Decide what to use.**
 
