@@ -1,6 +1,15 @@
 My goal is to choose a model or setup for each kind of legal work I do.
-Score my saved benchmark runs and write a report comparing quality,
-time, and cost on the same tests. Use my existing de-identified
+Write a report comparing quality, time, and cost on the same tests.
+Use the benchmark’s saved judge, model version, settings, and grading
+instructions throughout the comparison. If I haven’t told you which
+judging setup to use, ask me before scoring. Use saved grades when they
+match that setup and the answer key. Score any remaining replies
+using the saved scoring rules and judge. If you can’t use that judge
+here, ask me to open this prompt in my usual judging setup or provide
+its saved grades. If I change judges or grading instructions, grade
+all the replies I’m comparing with the updated setup.
+
+Use my existing de-identified
 benchmark matters, the questions and file versions saved with the runs,
 my checked answer keys, the saved replies, and the run log. If you don’t
 know where to find the benchmark files or results, ask me for their
@@ -9,10 +18,12 @@ that were sent to the models to verify disputed points.
 
 1. Match runs by matter, task, exact question, and version of the files
    each model received. Use the same answer key for every setup on each
-   test. Record the app or runner, model or mode shown, and access to work
-   files or web search. When the app, runner, or access to other data differs,
-   describe the results as a comparison of setups. Calculate quality on the
-   same completed tests for all setups being compared. Show how many tests were planned, completed,
+   test. Record the candidate’s app or runner, model or mode shown, and
+   access to work files or web search. Record the judge settings and
+   grading instructions used for the comparison. When the app, runner,
+   or access to other data differs, describe the results as a comparison
+   of setups. Use the same completed tests to compare quality across
+   setups. Show how many tests were planned, completed,
    failed, had no saved result, or couldn’t be matched. If there’s no
    common set, say what to rerun. If I haven’t specified which runs to
    compare, use the first recorded attempt for each setup and test.
@@ -20,9 +31,9 @@ that were sent to the models to verify disputed points.
 
 2. Apply the scoring rules and accepted alternatives in the answer key.
    Use direct checks for values you can match reliably. Where wording or
-   judgment varies, check the meaning against the same criteria. Score
-   each reply independently and hide model names while grading where
-   practical. Record a short reason with the relevant part of the reply
+   judgment varies, have the saved judge check the meaning against the
+   same criteria. Score each reply independently and hide candidate
+   model names while grading where practical. Record a short reason with the relevant part of the reply
    and the key or source. Flag gaps in the key and preserve the supplied
    version. If an unresolved grading issue affects a score, exclude that
    test from the headline quality comparison for all compared setups

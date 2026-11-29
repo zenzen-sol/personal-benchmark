@@ -15,29 +15,39 @@ you need.
    enough source information to check citations. Show me any file or
    attachment the app couldn’t read before I run that test.
 
-2. Start with the apps and models I want to compare. If I haven’t
-   specified them, ask me what I use. For batch runs, help me connect
-   whichever options I need, such as Claude Code CLI, Codex CLI, Google
-   Antigravity CLI, or Vercel AI Gateway, which includes Gemini models.
-   Check current provider documentation for sign-in, model selection,
-   and unattended runs. Use existing sign-ins where supported and keep
-   any API key in local credential storage or an environment variable.
+2. Ask which AI assistant I’ll use to start every run and which model on
+   that platform I want to judge the replies. Save the judge’s provider,
+   model version where available, settings, and grading instructions
+   with my standard benchmark. Use direct checks where possible, and use
+   that one judge in fresh sessions for points that require judgment.
+   Check it against any replies I’ve already graded. Ask me how to
+   proceed if the saved judge is unavailable.
 
-3. Let me choose the tests and models and run them in a batch. Start each
-   test in a fresh session with the saved question and the selected files.
-   Keep the answer key and other matters outside the files the model can
-   access. Save the exact question and files used for each test and reuse
-   those inputs on later runs. If I choose a second model to review a
-   draft, save both answers and record which model did each step.
+3. Ask which setups I want to compare and connect to the platforms that
+   serve them. Use supported routes such as Claude Code CLI, Codex CLI,
+   Google Antigravity CLI or the Gemini API, Microsoft 365 Copilot Chat
+   API for eligible accounts, or Vercel AI Gateway. Check current
+   provider documentation for sign-in, model selection, and unattended
+   runs. Use existing sign-ins where supported and keep any API key in
+   local credential storage or an environment variable.
 
-4. Save the full answers, model and settings, date, elapsed time, cost
+4. Give my chosen assistant one command or connected tool so I can say,
+   “Run my standard personal benchmark against model X.” The runner
+   should use my saved benchmark and ask if the target is ambiguous or
+   unavailable. For each test, send the candidate the exact saved
+   question and files in a fresh session. Keep the answer key and other
+   matters outside the files the candidate can access. If I choose a
+   second model to review a draft, save both answers and record which
+   model did each step. The standard run should return the scored report.
+
+5. Save the full answers, model and settings, date, elapsed time, cost
    when reported, and failures in one place. Let me retry failed runs and
-   keep earlier results. Let me paste answers from any chat app,
-   including Claude, ChatGPT, Gemini, or Microsoft Copilot. Record the
-   app, the model or mode shown, and whether it could use work files or
-   web search. Let me export the saved questions, input files or records
-   of what was sent, answer keys, replies, and run log together so I can
-   give them to an AI assistant to score and report.
+   keep earlier results. Let me import replies from chat apps the runner
+   can’t call, including Microsoft Copilot, and score them with my saved
+   judge. Record the app, the model or mode shown, and whether it could
+   use work files or web search. Save the scores and judge version so
+   the report can show prior runs graded on the same terms. Let me
+   export the test inputs, answer keys, replies, grades, and run log.
 
 Store the benchmark files, answer keys, and results locally outside the
 app’s source repository. Verify the setup end to end with a test from my
