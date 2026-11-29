@@ -5,9 +5,15 @@ could still identify the matter.
 Review the de-identified matter files I give you as a second pass. If you
 don’t have access to those files, ask me to share the folder or attach the
 files. Look for details that could still identify the client, people, or
-matter, including combinations of otherwise ordinary facts. Check filenames, document text and metadata, email
-headers and quoted replies, and attachments. Also flag inconsistent fictional
-names and files or fields you couldn’t inspect.
+matter, including combinations of otherwise ordinary facts. Check filenames,
+document text and metadata, PDF images and hidden text, email headers and
+quoted replies, and attachments. Flag files or fields you couldn’t inspect.
+
+Also check whether the copy still makes legal sense. Look for different
+parties given the same alias, broken cross-references, or dates that make
+the sequence impossible. If an authorized original is available here,
+spot-check facts that determine an answer against the corresponding copy.
+Otherwise flag anything that needs my local comparison with the original.
 
 For each finding, give me the file, the location, and a suggested fix so I can
 review it myself.

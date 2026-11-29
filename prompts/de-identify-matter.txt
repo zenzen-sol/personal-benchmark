@@ -11,9 +11,14 @@ worked on it.
 Replace identifying names, aliases, addresses, email domains, phone numbers,
 matter numbers, and distinctive details with consistent fictional equivalents.
 Check folder and file names, Word comments and tracked changes, email headers
-and quoted replies, and attachments. Preserve the roles, relationships,
-timelines, and document differences that affect the legal analysis. Flag
-anything you can’t process or can’t safely change without altering the assignment.
+and quoted replies, attachments, and PDF text layers, images, and metadata.
+Preserve the roles, relationships, and differences between document versions.
+
+Keep distinct parties distinct. Preserve the order and intervals between dates,
+defined terms, amounts, cross-references, and which draft or email came first
+when those details matter to the assignment. If an identifying detail also
+determines the legal answer, flag it for me to resolve. Keep unreadable or
+partly de-identified files out of the copy intended for testing until reviewed.
 
 Before finishing, search the output for original identifiers. Keep any
 replacement list outside the output folder and give me a short list of items

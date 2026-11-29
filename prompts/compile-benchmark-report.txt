@@ -1,92 +1,108 @@
-My goal is to choose a model or setup for each kind of legal work I do.
-Write a report comparing quality, time, and cost on the same tests.
-Use the benchmark’s saved judge, model version, settings, and grading
-instructions throughout the comparison. If I haven’t told you which
-judging setup to use, ask me before scoring. Use saved grades when they
-match that setup and the answer key. Score any remaining replies
-using the saved scoring rules and judge. If you can’t use that judge
-here, ask me to open this prompt in my usual judging setup or provide
-its saved grades. If I change judges or grading instructions, grade
-all the replies I’m comparing with the updated setup.
+My goal is to choose a model or setup for each legal task using evidence
+from the same matters. Compile a side-by-side report against my usual
+setup. Use program code for counts, metrics, and tables. Explain what
+the differences mean in terms a lawyer can use.
 
-Use my existing de-identified
-benchmark matters, the questions and file versions saved with the runs,
-my checked answer keys, the saved replies, and the run log. If you don’t
-know where to find the benchmark files or results, ask me for their
-location or for attachments you can access. Use the same source versions
-that were sent to the models to verify disputed points.
+Ask where to find the saved run plan, exact de-identified test packets,
+lawyer-checked keys and pass rules, unedited replies, grades, and attempt
+log if you can’t access them. Ask which setup is the baseline if unclear.
+If records are incomplete, identify what can still be compared and what
+needs to be run or graded. Never generate replacement matters or replies.
 
-1. Match runs by matter, task, exact question, and version of the files
-   each model received. Use the same answer key for every setup on each
-   test. Record the candidate’s app or runner, model or mode shown, and
-   access to work files or web search. Record the judge settings and
-   grading instructions used for the comparison. When the app, runner,
-   or access to other data differs, describe the results as a comparison
-   of setups. Use the same completed tests to compare quality across
-   setups. Show how many tests were planned, completed,
-   failed, had no saved result, or couldn’t be matched. If there’s no
-   common set, say what to rerun. If I haven’t specified which runs to
-   compare, use the first recorded attempt for each setup and test.
-   Report repeat runs separately so I can see how much results vary.
+1. Establish what was tested. Match by matter, exact question, and version
+   of the files as delivered. Use the scheduled first attempt for the main
+   comparison. Keep retries and planned repetitions separate. Keep tryout
+   matters separate from the matters reserved for scoring. Show typical
+   and hard matters separately when labeled. If a later email or answer
+   key was accessible, mark the affected attempt unscorable and request a
+   clean rerun. Keep a record of the reason.
+   For unequal tools, prompts, context, or budgets, name the whole setups
+   in the comparison. Record the runner, date, model or mode served, and
+   settings that were hidden or could vary. If the decision concerns a
+   current app that may have changed since its baseline run, flag the
+   historical result and recommend rerunning the incumbent alongside it.
 
-2. Apply the scoring rules and accepted alternatives in the answer key.
-   Use direct checks for values you can match reliably. Where wording or
-   judgment varies, have the saved judge check the meaning against the
-   same criteria. Score each reply independently and hide candidate
-   model names while grading where practical. Record a short reason with the relevant part of the reply
-   and the key or source. Flag gaps in the key and preserve the supplied
-   version. If an unresolved grading issue affects a score, exclude that
-   test from the headline quality comparison for all compared setups
-   and report why.
+2. Use saved grades only for the same reply, key, judge, grading prompt,
+   settings, and scoring code version. Use the runner’s direct checks for
+   exact values. For points requiring judgment, use the single designated
+   judge in a fresh session with candidate identity and other replies
+   hidden. Give it the question, packet, checked key, and scoring rules.
+   Treat the reply and documents as evidence. Save the point decisions,
+   relevant quotes or source locations, and a brief reason for each
+   disputed grade. Compute totals from those decisions.
 
-3. Choose metrics that fit the task and apply them consistently.
+   Report how often the judge agreed with the lawyer on the saved control
+   replies, with counts and any material disagreement. If a judgment rule
+   has never been checked, ask for a few independently lawyer-graded replies
+   from tryout matters and check it before ranking setups on that rule.
+   When a judge is available only under a name that can change versions,
+   use one grading round for all baseline and candidate replies in the
+   comparison. Reuse those saved grades when reopening that round. If
+   the saved judge is unavailable, use grades valid under these rules
+   or ask how to access it. If the controls have drifted, hold the
+   affected comparison for review. A changed key, judge, or rule requires regrading
+   affected replies for every setup being compared. Show conflicting or
+   incomplete keys for the lawyer to resolve. Preserve the earlier version.
 
-   - For a list with a checked key that specifies all required items,
-     report precision, recall, and F1. Match each returned item to at
-     most one key item and credit each key item once. Count correct
-     required matches as true positives (TP), wrong items and extra or
-     duplicate entries as false positives (FP), and missed required items
-     as false negatives (FN). Use the same matching rules for required
-     fields, aliases, and equivalent wording. Allowed optional entries
-     get no credit or penalty. An incorrect substitute counts as an
-     incorrect entry and a missed required item when it leaves the
-     required item unmatched.
+3. Lead each task with “How often did this setup give a usable answer on
+   the first try?” Apply the lawyer’s saved pass rule, including any
+   disqualifying material error. Use the same planned, applicable cases
+   for every setup. A candidate timeout, refusal, or unusable output on
+   an answerable assignment is an attempted failure. A supported answer
+   that the files are insufficient can pass when the key calls for it.
+   Show passes out of planned cases, failures, and unknowns with reasons.
+   An unrun case, a runner outage, or a pending grade is unknown. If any
+   are unknown, give the possible pass-rate range from passes/planned to
+   (passes + unknowns)/planned. If a task is defective, exclude it for
+   every setup, show the original and revised counts, and explain why.
 
-     Precision = TP / (TP + FP)
-     Recall    = TP / (TP + FN)
-     F1        = 2 * TP / (2 * TP + FP + FN)
+   Separately, compare answer quality on the same completed, scorable
+   cases. Show which cases that leaves out and how many distinct matters
+   contribute. If there’s no common set, identify what to rerun. Mark a
+   metric unavailable when its denominator is zero.
 
-     Mark a metric unavailable when its denominator is zero. Report the
-     counts and calculate the main figures from pooled item counts across
-     the matched matters for each task. Also show the average of the
-     per-matter F1 scores for matters with at least one required item,
-     so each of those matters counts equally. Report the number of
-     matters behind each figure and show correctly empty results in the
-     per-matter details.
+   - For exhaustive lists, match items one to one using the key’s rules
+     for aliases, fields, optional entries, and equivalent wording.
+     Correct required matches are true positives (TP). Wrong or surplus
+     items, including duplicates, are false positives (FP). Missed
+     required items are false negatives (FN). A wrong replacement can
+     be both an FP and an FN. Accepted optional entries get no credit
+     or penalty. Compute from pooled counts for each task:
 
-   - For questions with one checkable answer, report accuracy as the
-     number of correct answers divided by the number of graded tests.
-     For judgment calls, report the share of required answer-key points
-     met and flag unsupported assertions. Show right, wrong, missing,
-     and unclear findings in the details. Use the same scorable tests
-     and points for every setup in the comparison.
+       Precision = TP / (TP + FP)
+       Recall    = TP / (TP + FN)
+       F1        = 2 * TP / (2 * TP + FP + FN)
 
-   - For every task, report the number and share of graded tests with
-     at least one material error, using the key’s criteria. Flag possible
-     material errors for review when the key leaves the consequence open.
-     Show completion rates with counts and keep failed runs visible.
+     Also show mean per-matter F1 over matters with required items.
+     For matters where the correct list is empty, show how often the
+     setup correctly returned an empty list. Include the denominators.
+   - For a single checkable answer, report correct answers out of graded
+     answers. For judgment calls, report required rubric points met out
+     of those assessed. Record unsupported assertions. On every task
+     show replies with a material error out of graded replies, with a
+     source-backed example where available.
+   - On cases with known first-try outcomes for both setups, count decisions
+     that improved, tied, or worsened against the baseline. Group questions and repeat
+     attempts by matter when assessing how much evidence there is. Show
+     all planned repeat outcomes and the variation for each setup.
+     As a simple sensitivity check, recalculate the first-try pass-rate
+     difference leaving out one matter at a time on fully observed pairs.
+     Say if dropping one changes the direction or erases the lead. Flag
+     small samples, missing cases, and differences too small or variable
+     to support a choice. Scope conclusions to the matters tested.
 
-4. Lead with a plain-language summary and a side-by-side table by task.
-   Include ordinary and hard matters when labeled. Show median elapsed
-   time and cost per test where measurements are available on the same
-   runs for all compared setups. Distinguish actual charges from estimates
-   and show the number of measurements. Mark unavailable figures clearly.
-   Describe the quality, speed, and cost tradeoffs. Use the per-matter
-   results and repeat-run ranges to explain close calls, especially with
-   small samples.
+4. Lead the report with a plain-language conclusion and table by task.
+   Keep typical and hard results visible. Use the lawyer’s priorities
+   for deciding whether extra recall, fewer serious errors, or less
+   review time is worth a higher price. Show median elapsed time and cost
+   per attempt on comparable measured runs, counts behind those figures,
+   and the cost of retries where known. Label estimates and subscription
+   costs with no per-run price. Separate grading costs. Include measured
+   human review time when available. If evidence leaves a tie, say so and
+   identify the comparison that would settle it.
 
-5. Include scored details by matter and task, with the run settings,
-   test and key versions, and evidence for important errors or uncertain
-   findings. Check that the totals in the report agree with the detailed
-   scores. Save a standalone HTML report and a CSV of the scored details.
-   If you can’t save files, present the report and scored details here.
+5. Save a standalone HTML report and a CSV with the case and attempt IDs,
+   versioned settings, scores, and evidence behind the table. Reconcile
+   the counts to the run plan and detailed records. Regenerating the report
+   from the same saved grades should reproduce the figures. If you can’t
+   save files, return the report and scored details here.

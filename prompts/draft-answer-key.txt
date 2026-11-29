@@ -1,18 +1,39 @@
-I want a fair comparison of AI models and setups on my legal work. For
-each test, I need one answer key I can use to score every setup on the
-same terms.
+I want a fair comparison of AI models and setups on my legal work. Help
+me make a checked answer key and a rule for deciding when a reply is
+usable. I’ll use both to score every setup on the same terms.
 
-Help me draft an answer key for one of my existing de-identified benchmark
-matters. Use the same files I’ll give the models for that test. If you don’t
-know which matter to use or where to find its files, ask me for the folder
-or attachments. Ask for my benchmark questions if I haven’t shared them.
+Work on one of my existing de-identified benchmark matters. Ask where to
+find the matter, my questions, and the files a model will receive if you
+don’t have them. Establish when each assignment would have been given.
+If the packet contains later work or the answer itself through hindsight,
+flag the specific file or passage so I can fix the packet first. Base the
+key only on information the model is supposed to have at that point.
 
-For each question I give you, write the answer as a short list with one fact or
-conclusion per line. State the actual finding on each line and tell me which
-file and page, section, or email I can check to verify it.
+For each applicable question, write the finding or conclusion, one point
+per line. Cite the exact file and page, clause, or email for each. If the
+sources conflict or are silent, state what a lawyer could conclude and
+what should be left open. If the question is inapplicable, say why so I
+can leave it out of the run plan.
 
-If the files conflict or leave something unclear, describe the uncertainty.
-If they support more than one answer, list the alternatives and what supports
-each one. If a question doesn’t apply to this matter, say why.
+Choose the scoring rule that fits the assignment.
+- For a list, enumerate every required item, meaningful fields, aliases,
+  and optional items. Specify how to match entries and handle duplicates.
+  Say whether an empty list is correct. If a complete list can’t be
+  established, use individually checkable requirements instead of F1.
+- For a single answer, specify the value, units or date convention where
+  relevant, accepted equivalents, and when uncertainty is correct.
+- For a judgment call, list observable requirements, defensible
+  alternatives, and what evidence would earn credit. Give credit for
+  sound reasoning expressed in different words.
 
-End with anything you need me to check or decide before I use the answer key.
+Ask what would make the reply usable on the first try and which errors
+would change my advice or require substantial correction. Turn that into
+a short pass/fail rule for each task. Record what improvement would be
+worth switching for, such as fewer missed parties or less review time.
+Identify must-have points and material errors that defeat a pass even
+when other points are right.
+Mark proposed thresholds and judgment calls for my decision.
+
+Show me the key and any unresolved questions. Ask me to check the sources
+and approve the key and pass rule before use. Save approved keys and
+grading notes outside the files any candidate model can access.
