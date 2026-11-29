@@ -1,3 +1,7 @@
+I’m comparing AI models and setups on the same legal work. These copies
+will be the files I give every setup, so help me check for details that
+could still identify the matter.
+
 Review the de-identified matter files I give you as a second pass. If you
 don’t have access to those files, ask me to share the folder or attach the
 files. Look for details that could still identify the client, people, or

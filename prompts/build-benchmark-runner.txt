@@ -1,9 +1,12 @@
-Build a small app I can run on my computer to compare AI models on my
-legal work. Use my existing de-identified benchmark matters, questions,
-and checked answer keys. If you don’t know where to find them, ask me
-for the folder path. I want to choose models, run the same tests on
-each, and review all the results in one place. Walk me through setup in
-plain language and ask me for any other information you still need.
+My goal is to find which models and setups work best for the legal
+tasks I actually do. I want to run them on the same tests and compare
+answer quality, time, and cost.
+
+Build a small app I can run on my computer to do that. Use my existing
+de-identified benchmark matters, questions, and checked answer keys.
+If you don’t know where to find them, ask me for the folder path. Walk
+me through setup in plain language and ask for any other information
+you need.
 
 1. Let me choose my benchmark folder and set up a test by picking a matter,
    entering a question, selecting the files for the model to read, and
@@ -12,11 +15,13 @@ plain language and ask me for any other information you still need.
    enough source information to check citations. Show me any file or
    attachment the app couldn’t read before I run that test.
 
-2. Help me connect Claude Code CLI, Codex CLI, or Vercel AI Gateway. Let me
-   start with whichever one I already have and add others later. Check
-   current provider documentation for supported sign-in, model selection,
-   and unattended runs. Use existing sign-ins where supported and keep any
-   API key in local credential storage or an environment variable.
+2. Start with the apps and models I want to compare. If I haven’t
+   specified them, ask me what I use. For batch runs, help me connect
+   whichever options I need, such as Claude Code CLI, Codex CLI, Google
+   Antigravity CLI, or Vercel AI Gateway, which includes Gemini models.
+   Check current provider documentation for sign-in, model selection,
+   and unattended runs. Use existing sign-ins where supported and keep
+   any API key in local credential storage or an environment variable.
 
 3. Let me choose the tests and models and run them in a batch. Start each
    test in a fresh session with the saved question and the selected files.
@@ -27,10 +32,12 @@ plain language and ask me for any other information you still need.
 
 4. Save the full answers, model and settings, date, elapsed time, cost
    when reported, and failures in one place. Let me retry failed runs and
-   keep earlier results. Let me paste in answers from Claude or ChatGPT
-   chats so I can compare those too. Let me export the saved questions,
-   input files or records of what was sent, answer keys, replies, and run
-   log together so I can give them to an AI assistant to score and report.
+   keep earlier results. Let me paste answers from any chat app,
+   including Claude, ChatGPT, Gemini, or Microsoft Copilot. Record the
+   app, the model or mode shown, and whether it could use work files or
+   web search. Let me export the saved questions, input files or records
+   of what was sent, answer keys, replies, and run log together so I can
+   give them to an AI assistant to score and report.
 
 Store the benchmark files, answer keys, and results locally outside the
 app’s source repository. Verify the setup end to end with a test from my

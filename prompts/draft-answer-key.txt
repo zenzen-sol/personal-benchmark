@@ -1,3 +1,7 @@
+I want a fair comparison of AI models and setups on my legal work. For
+each test, I need one answer key I can use to score every setup on the
+same terms.
+
 Help me draft an answer key for one of my existing de-identified benchmark
 matters. Use the same files I’ll give the models for that test. If you don’t
 know which matter to use or where to find its files, ask me for the folder

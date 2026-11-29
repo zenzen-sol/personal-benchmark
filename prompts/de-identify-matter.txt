@@ -1,3 +1,6 @@
+I’m building a personal benchmark to compare AI models and setups on the
+same legal work. I need a de-identified copy I can reuse in every run.
+
 Work on one matter at a time. Make a de-identified copy of the benchmark
 matter I give you. If you can’t access the source files, ask me to share the
 folder or attach the files. If you need a destination and I haven’t given

@@ -1,5 +1,6 @@
-Score my saved benchmark runs and compile a report I can use to choose
-a model or setup for each kind of work. Use my existing de-identified
+My goal is to choose a model or setup for each kind of legal work I do.
+Score my saved benchmark runs and write a report comparing quality,
+time, and cost on the same tests. Use my existing de-identified
 benchmark matters, the questions and file versions saved with the runs,
 my checked answer keys, the saved replies, and the run log. If you don’t
 know where to find the benchmark files or results, ask me for their
@@ -8,8 +9,10 @@ that were sent to the models to verify disputed points.
 
 1. Match runs by matter, task, exact question, and version of the files
    each model received. Use the same answer key for every setup on each
-   test. Calculate quality comparisons on the same completed tests for
-   all setups being compared. Show how many tests were planned, completed,
+   test. Record the app or runner, model or mode shown, and access to work
+   files or web search. When the app, runner, or access to other data differs,
+   describe the results as a comparison of setups. Calculate quality on the
+   same completed tests for all setups being compared. Show how many tests were planned, completed,
    failed, had no saved result, or couldn’t be matched. If there’s no
    common set, say what to rerun. If I haven’t specified which runs to
    compare, use the first recorded attempt for each setup and test.
