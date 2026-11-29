@@ -60,14 +60,14 @@
 
    - It's OK if the correctness of the answer is subjective, though. After all, this benchmark is testing whether the model does what *you* want it to.
    - Think about questions that clients ask you. What's the current status? What are the top open issues? What's our liability exposure? What are the next steps? This can help you find the right examples to test.
-   - We're going to use one or more of these examples to test the performance of the AI models. In the next step, we're going to establish a "correct" answer to these example questions.
+   - Pick questions you can use on several of your sample matters and whose answers you can check against the files. By the end of this step, you should have 1 to 10 tasks, each written as a question.
 
-4. **Create reusable tests.** The aim is to see whether each model can do a specific piece of your work to your standard. Decide what you’ll ask, what the model will have to work with, and what a good answer needs to get right. Set those terms before you compare models.
+4. **Create reusable tests.** Take each question you chose in step 3 and write down the answer you’d accept for each matter where it applies. Do this before you start comparing models.
 
-   - Write the request as you’d give it to a colleague. Say who the answer is for, what they need from it, and what form it should take. Keep the scope small enough to check the answer point by point.
-   - Choose the files the model will see. Use de-identified copies of the materials you’d have when you ask the question. Save the exact request and those files so you can give every model the same assignment.
-   - Make a short answer key for each matter. List the points you expect a good answer to cover and where you can verify them. Note where you’d accept more than one answer. Use your past work as a starting point where it helps. If AI drafts the key, check it against the files yourself. Keep the key for your own review.
-   - Decide how you’ll grade the answers. Mark which points are essential and which mistakes would affect your advice or next steps. Use the same checklist for each model to record what it got right, what it missed, and what it added without support.
+   - Look at the documents and emails you’ll give the model. Write down the facts or conclusions you’d expect it to find, one per line. Note which file supports each point so you can check it later.
+   - Mark which points the model has to get right. If the files support more than one answer, write down what else you’d accept.
+   - You can ask your AI to draft the list for you. Check it yourself and save it in a separate file to use when you review the models’ answers.
+   - Your goal is to have clear, measurable answers to each question for every matter you’ll test. When you read a model’s response, you should be able to tell, point by point, what it got right, what it got wrong, and what it left out.
 
 5. **Run the same tests across workflows.**
 
