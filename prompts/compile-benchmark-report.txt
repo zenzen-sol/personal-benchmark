@@ -9,6 +9,12 @@ log if you can’t access them. Ask which setup is the baseline if unclear.
 If records are incomplete, identify what can still be compared and what
 needs to be run or graded. Never generate replacement matters or replies.
 
+If I give you a manual scoresheet instead of runner records, treat each
+row as one attempt. Use its pass, serious-error, and item counts as saved
+grades, note which were graded by me and which by the judge, and apply
+the same rules below to whatever it records. Say which figures it can’t
+support, such as repeat-run variation, instead of estimating them.
+
 1. Establish what was tested. Match by matter, exact question, and version
    of the files as delivered. Use the scheduled first attempt for the main
    comparison. Keep retries and planned repetitions separate. Keep tryout
@@ -21,6 +27,10 @@ needs to be run or graded. Never generate replacement matters or replies.
    settings that were hidden or could vary. If the decision concerns a
    current app that may have changed since its baseline run, flag the
    historical result and recommend rerunning the incumbent alongside it.
+   Answers from the runner’s prepared packet and answers imported from a
+   chat app that read the files itself are different setups. Don’t
+   present a difference between them as a difference between models.
+   If the judge shares a provider with a candidate, say so in the summary.
 
 2. Use saved grades only for the same reply, key, judge, grading prompt,
    settings, and scoring code version. Use the runner’s direct checks for

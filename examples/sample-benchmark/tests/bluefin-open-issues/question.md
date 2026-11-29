@@ -1,0 +1,1 @@
+Bluefin Biscuit Co. is our client. What issues are still open before the Equipment Supply Agreement with Marigold Ovens can be signed? For each open issue, give each side's current position and the file that shows it.

@@ -15,8 +15,8 @@ and quoted replies, attachments, and PDF text layers, images, and metadata.
 Preserve the roles, relationships, and differences between document versions.
 
 Keep distinct parties distinct. Preserve the order and intervals between dates,
-defined terms, amounts, cross-references, and which draft or email came first
-when those details matter to the assignment. If an identifying detail also
+defined terms, amounts, governing law, jurisdiction, cross-references, and
+which draft or email came first when those details matter to the assignment. If an identifying detail also
 determines the legal answer, flag it for me to resolve. Keep unreadable or
 partly de-identified files out of the copy intended for testing until reviewed.
 

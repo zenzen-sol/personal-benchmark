@@ -24,7 +24,9 @@ protocol into the runner so the result is available from the same command.
    packet and question along with a version or content fingerprint.
 
 2. Ask which assistant will launch every run, which single judge on its
-   platform I choose, and which candidate is my baseline. Save the judge’s
+   platform I choose, and which candidate is my baseline. Recommend a
+   judge from a different provider than the main candidates where one is
+   available, and record it when the judge shares a provider with one. Save the judge’s
    provider and exact model snapshot where offered, settings, grading prompt,
    and version of the scoring code. Use code for exact checks and arithmetic.
    For points that require judgment, score one anonymous reply at a time in
