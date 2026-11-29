@@ -584,13 +584,15 @@ def cmd_check(bench, args):
               f"{total:,} characters (about {total // 4:,} tokens)")
         for f in files:
             print(f"  {f.path}: " + (f"CANNOT USE, {f.problem}" if f.problem else f"{len(f.text):,} characters"))
+            print("".join(f"      includes attachment: {a}\n" for a in re.findall(r"^--- attachment: (.+) ---$", f.text, re.M)), end="")
             print("".join(f"      warning: {w}\n" for w in f.warnings), end="")
             problems += [f"{test.id}: {f.path}: {f.problem}"] if f.problem else []
         print("".join(f"  {name}: ignored (hidden or temporary file)\n" for name in ignored), end="")
     if problems:
         print(f"\n{len(problems)} problem(s) to fix before running:\n" + "\n".join(f"  - {p}" for p in problems))
         return 1
-    print(f"\nAll {len(tests)} tests are ready.")
+    print(f"\nAll {len(tests)} tests can be read. This doesn't check that you're signed in or that the model names "
+          "work; the first run shows that.")
     return 0
 
 

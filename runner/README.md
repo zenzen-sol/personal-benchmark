@@ -22,7 +22,7 @@ uv run runner/runner.py check ~/sample-benchmark
 uv run runner/runner.py run ~/sample-benchmark baseline
 ```
 
-Open `~/sample-benchmark/benchmark.toml` first and change the judge and setups to models you can reach. The sample's hard test (`bluefin-rejection-deadline`) has a trap: counting from the partial delivery gives the wrong date. In a trial run, one small model miscounted the business days and the judge failed it. That is the kind of difference the benchmark is meant to show.
+Open `~/sample-benchmark/benchmark.toml` first and change the judge and setups to models you can reach. `run` makes real model calls: two answers and two grades for the sample. Through Claude Code or Codex they count against your plan's usage limits, and through the gateway they're billed per call. The sample's hard test (`bluefin-rejection-deadline`) has a trap: counting from the partial delivery gives the wrong date. In a trial run, one small model miscounted the business days and the judge failed it. That is the kind of difference the benchmark is meant to show.
 
 ## Folder layout
 
@@ -81,7 +81,7 @@ The names on the left are yours. They become folder names, so use letters, numbe
 
 Run every command as `uv run runner/runner.py <command> <benchmark folder> ...`.
 
-- `check <benchmark>` checks the folder and settings, converts every packet file, and lists each file with its character count. It flags files it can't read, PDF pages without text, and email attachments it skipped. It ends with a list of problems to fix, or says every test is ready.
+- `check <benchmark>` checks the folder and settings, converts every packet file, and lists each file with its character count and the email attachments it read. It flags files it can't read, PDF pages without text, and email attachments it skipped. It ends with a list of problems to fix, or says every test can be read. It makes no model calls, so it doesn't confirm that you're signed in or that your model names work. The first run shows that.
 - `run <benchmark> <setup> [--tests id,id] [--repeat N]` sends each test to one setup, then grades the new answers and rebuilds the scoresheet. It never overwrites an attempt. If it stops partway, run the same command again and it picks up where it left off. `--repeat 3` makes sure attempts 1 to 3 exist for each test, which is how you check consistency. A test with a file the runner can't read is skipped and reported.
 - `grade <benchmark> [--setup name] [--regrade]` grades answers that don't have a grade yet, each in a fresh judge session. Use `--regrade` after you change a key, the judge, or the grading prompt. If the judge fails during a regrade, the earlier grade is kept.
 - `import <benchmark> <setup> <test-id> <answer-file> [--app "..."] [--note "..."] [--result refused|failed]` saves an answer you got from a chat app the runner can't call. Attach the files from the test's `packet` folder in the app, paste `question.md`, and save the full first reply to a text file. The setup name can be anything, such as `gemini-app`; it does not need to be in benchmark.toml. Use `--result refused` or `--result failed` to record a refusal or a failure. Imported answers are graded like any other.
