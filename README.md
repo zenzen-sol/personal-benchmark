@@ -4,6 +4,8 @@ Last updated November 2026.
 
 Public leaderboards tell you how models do on someone else's tests. This guide helps you build a small test from your own matters, so that when a new model or tool comes out, you can see whether it does your work better than what you use now. You'll end up with a set of real assignments, the answers you'd accept, and a report that compares setups on the same assignments.
 
+You can hand this repo to your AI assistant and ask it to help you build your benchmark. [AGENTS.md](AGENTS.md) tells it what it does, what you decide, and where it has to stop and wait for you.
+
 ## Before you start
 
 - The benchmark reflects one lawyer's actual work and can be used in any practice area.
@@ -16,10 +18,10 @@ Public leaderboards tell you how models do on someone else's tests. This guide h
 
 Steps 1 to 4 are the same for everyone. Step 5 has two tracks.
 
-- **Manual track.** You run each test yourself in a fresh chat and record the results in a spreadsheet. You need nothing beyond the chat apps you already use. Keep it small: about 6 matters and 2 or 3 questions.
+- **Manual track.** You run each test yourself in a fresh chat and record the results in a spreadsheet. You need nothing beyond the chat apps you already use. It works best at about 6 matters and 2 or 3 questions.
 - **Automated track.** Your assistant uses the simple runner in this repo to run the tests and grade the answers on your computer. This needs a version of your assistant that can run software, such as Claude Code or Codex. You can grow to 20 to 30 matters and rerun everything with one request. This track assumes you're comfortable installing software, or know someone who is, and that your firm allows it.
 
-Before you start, multiply your matters by your questions. That's how many answer keys you'll check and how many tests each setup runs. On the manual track, aim for about 15.
+Before you start, multiply your matters by your questions. That's how many answer keys you'll check and how many tests each setup runs. As a rough guide, each key takes 10 to 15 minutes of your time to approve with your assistant. Start either track with a first round of about 3 matters and 2 questions, which is 6 keys and 1 to 2 hours of your time. Grow once that round works: to about 15 tests on the manual track, or toward 20 to 30 matters on the automated track.
 
 ### Terms
 
@@ -37,11 +39,11 @@ One model can fill more than one role. Your assistant is often also your baselin
 
 1. **Gather a sample.** Pick matters that represent typical examples of your practice, plus a few that are exceptionally complex, subtle or difficult. Mark which are which before you see any results.
 
-   - Start small. On the manual track, use about 6 matters, including 2 hard ones. On the automated track, start with 8 to 10 and grow toward 20 to 30 once everything works.
+   - Start small. For the first round, pick about 3 matters, including at least 1 hard one. Add more once the first round works.
    - For each matter folder, keep the files in pretty much the same shape as you left them when you concluded the matter. You want this to represent a realistic scenario, even if it's messy.
-   - I like to keep a clean separation, so I make a copy of the matter folders I'm going to use for my personal benchmark and store those apart from my real working folders. We're going to make some changes to the benchmark copies, and you don't want to corrupt your working folders.
+   - I like to keep a clean separation, so I make a copy of the matter folders I'm going to use for my personal benchmark and store those apart from my real working folders. We're going to make some changes to the benchmark copies, and you don't want to corrupt your working folders. Keep the copies out of folders that sync to the cloud, such as iCloud, Dropbox, OneDrive, or Google Drive, unless your firm allows client files there.
    - For emails, if your assistant can already access your work email, ask it to pull all the messages relating to one of your example matters, and save them as .eml files in an `Emails` subfolder inside the benchmark copy of your matter folder. If your assistant isn't connected to your email, just do it manually: search your email for the matter and/or the people you worked with, and save the emails into your benchmark matter folder.
-   - Set one or two matters aside for trying out your questions and grading before the real comparison. Keep closely related matters together, so a second version of the same deal doesn't end up on both sides.
+   - Set one or two matters aside for trying out your questions and grading before the real comparison. In a 3-matter first round, set aside one. Keep closely related matters together, so a second version of the same deal doesn't end up on both sides.
 
 2. **De-identify the materials.** You'll be sending these files to services you may not have vetted the way you vetted your assistant: other model providers, a gateway, chat apps you're trying out, and the judge. De-identifying limits what those services see. It doesn't limit what your assistant sees, because your assistant reads the originals to de-identify them. That's why this step belongs to your assistant and not to a service you're trying out.
 
@@ -75,7 +77,7 @@ One model can fill more than one role. Your assistant is often also your baselin
    - The key ends with a pass rule: what makes the answer good enough to use, and which mistakes would make you send it back. A model could find nine of ten parties and still miss the guarantor your client can collect from. If the files leave a question open, the key says when "we can't tell from these documents" is the right answer.
    - If you can't approve a point in about a minute by reading the passage it cites, the point is too loose, or the question is. Tighten it before you move on.
    - When the walk-through ends, ask yourself what's missing. Your assistant's blind spots can end up in the key, which matters most if it's also one of the setups you'll test. Having a model from another provider review the key can catch what it left out.
-   - Save the keys apart from the packets, where no model you're testing can reach them.
+   - Keep the keys out of every setup's reach. On the manual track, never attach a key or paste it into a test chat. On the automated track, the runner keeps each key next to its packet and never sends it to a setup, so don't point a chat app at the benchmark folder.
 
 5. **Run the tests.**
 
@@ -96,7 +98,7 @@ One model can fill more than one role. Your assistant is often also your baselin
 
    **Automated track**
 
-   - This repo includes a simple runner. It sends each test to the setups you name, has your judge grade every answer, and writes the same scoresheet as the manual track. Ask your assistant to set up the runner with your benchmark folder and walk you through it. Use a version of your assistant that can run software on your computer, such as Claude Code or Codex. Try it on the sample benchmark first. [Runner instructions](runner/README.md) · [Sample benchmark](examples/sample-benchmark)
+   - This repo includes a simple runner. It sends each test to the setups you name, has your judge grade every answer, and writes the same scoresheet as the manual track. Ask your assistant to set up the runner with your benchmark folder and walk you through it. Use a version of your assistant that can run software on your computer, such as Claude Code or Codex. Try it on the sample benchmark first. That makes a few real model calls, which count against your plan or credit. [Runner instructions](runner/README.md) · [Sample benchmark](examples/sample-benchmark)
    - The runner can reach models three ways. Through Claude Code or Codex, it uses the subscription you already have, with no API key. Through Vercel AI Gateway, one API key reaches models from many providers.
    - If you want more than the simple runner does, such as a setup screen or a full HTML report, give your assistant these prompts and have it build a fuller app. It can also connect to other platforms, such as Google Antigravity CLI or the Gemini API. [Build a benchmark runner](prompts/build-benchmark-runner.txt) · [Report instructions](prompts/compile-benchmark-report.txt)
    - I recommend Vercel AI Gateway if you want access to models from several providers through one connection. It's a developer service with its own account, API key, and billing, and your files pass through Vercel as well as the model provider. [Vercel AI Gateway model catalog](https://vercel.com/ai-gateway/models)
