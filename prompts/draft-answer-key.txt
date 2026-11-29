@@ -1,6 +1,7 @@
-Help me draft an answer key for this matter. Use only the files I give you.
-If you don’t have the matter files or my benchmark questions, ask me for
-what’s missing before drafting.
+Help me draft an answer key for one of my existing de-identified benchmark
+matters. Use the same files I’ll give the models for that test. If you don’t
+know which matter to use or where to find its files, ask me for the folder
+or attachments. Ask for my benchmark questions if I haven’t shared them.
 
 For each question I give you, write the answer as a short list with one fact or
 conclusion per line. State the actual finding on each line and tell me which

@@ -1,9 +1,10 @@
 Score my saved benchmark runs and compile a report I can use to choose
-a model or setup for each kind of work. Use the questions, record of files
-sent, checked answer keys, saved replies, and run log I provide. If anything
-you need to match or score the tests is missing or inaccessible, ask me to
-provide it as an attachment or in a folder you can access. Use any source
-files I supply to verify disputed points.
+a model or setup for each kind of work. Use my existing de-identified
+benchmark matters, the questions and file versions saved with the runs,
+my checked answer keys, the saved replies, and the run log. If you don’t
+know where to find the benchmark files or results, ask me for their
+location or for attachments you can access. Use the same source versions
+that were sent to the models to verify disputed points.
 
 1. Match runs by matter, task, exact question, and version of the files
    each model received. Use the same answer key for every setup on each

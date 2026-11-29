@@ -1,9 +1,9 @@
 Build a small app I can run on my computer to compare AI models on my
-legal work. I have folders of de-identified matters, a list of questions,
-and answers I’ve checked. I want to choose models, run the same tests on
+legal work. Use my existing de-identified benchmark matters, questions,
+and checked answer keys. If you don’t know where to find them, ask me
+for the folder path. I want to choose models, run the same tests on
 each, and review all the results in one place. Walk me through setup in
-plain language. Check what’s available to you first, then ask me for any
-information you still need to build or set up the app.
+plain language and ask me for any other information you still need.
 
 1. Let me choose my benchmark folder and set up a test by picking a matter,
    entering a question, selecting the files for the model to read, and
@@ -21,9 +21,9 @@ information you still need to build or set up the app.
 3. Let me choose the tests and models and run them in a batch. Start each
    test in a fresh session with the saved question and the selected files.
    Keep the answer key and other matters outside the files the model can
-   access. Save the inputs used so I can repeat the test with a new model
-   later. If I choose a second model to review a draft, save both answers
-   and record which model did each step.
+   access. Save the exact question and files used for each test and reuse
+   those inputs on later runs. If I choose a second model to review a
+   draft, save both answers and record which model did each step.
 
 4. Save the full answers, model and settings, date, elapsed time, cost
    when reported, and failures in one place. Let me retry failed runs and
@@ -33,7 +33,8 @@ information you still need to build or set up the app.
    log together so I can give them to an AI assistant to score and report.
 
 Store the benchmark files, answer keys, and results locally outside the
-app’s source repository. Use fictional matters to test the setup. Verify
-that a test runs end to end, the model receives only the selected inputs,
-and I can find and review the saved result. Show me how to start the app
-and which model connections you verified.
+app’s source repository. Verify the setup end to end with a test from my
+existing de-identified benchmark set. Check that the model receives only
+the files and question saved for that test and that I can find and review
+the saved result. Show me how to start the app and which model connections
+you verified.
