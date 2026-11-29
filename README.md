@@ -121,3 +121,7 @@ One model can fill more than one role. Your assistant is often also your baselin
 ## Further reading
 
 The guidance on checking the judge against your own grades, running independent trials, and comparing results on matched cases draws on [OpenAI's evaluation guide](https://developers.openai.com/api/docs/guides/evaluation-best-practices), [Anthropic's guide to agent evaluations](https://www.anthropic.com/research/demystifying-evals-for-ai-agents), and [Evan Miller's guide to uncertainty in model evaluations](https://arxiv.org/abs/2411.00640).
+
+## License
+
+MIT. See [LICENSE](LICENSE). Copyright 2026 Sol L. Irvine.
