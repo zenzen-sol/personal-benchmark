@@ -25,6 +25,11 @@ Choose the scoring rule that fits the assignment.
 - For a judgment call, list observable requirements, defensible
   alternatives, and what evidence would earn credit. Give credit for
   sound reasoning expressed in different words.
+- For a drafting task, list what the draft must include and what it must
+  not do, such as conceding a position I always hold or misstating a
+  term. If I give you a playbook or my usual positions, draw the checklist
+  from them and cite the playbook entry for each item. Ask me which
+  positions are required and which are preferences.
 
 Ask what would make the reply usable on the first try and which errors
 would change my advice or require substantial correction. Turn that into
@@ -33,6 +38,11 @@ worth switching for, such as fewer missed parties or less review time.
 Identify must-have points and material errors that defeat a pass even
 when other points are right.
 Mark proposed thresholds and judgment calls for my decision.
+
+If I’ve already written my own key for this matter, draft yours without
+reading mine first. Then compare the two and list every point where they
+differ, with the file that supports each side, so I can see what each of
+us missed.
 
 Show me the key and any unresolved questions. Ask me to check the sources
 and approve the key and pass rule before use. Save approved keys and
