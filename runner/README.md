@@ -59,7 +59,7 @@ tryout = false
 
 `as_of` is optional. When you set it, the prompt tells the setup that the question comes up as of that date. `tryout` is optional too. Set it to `true` for the matters you use to try out your questions and check the judge, so the report can keep them apart from the matters you compare setups on.
 
-Write `key.md` the way [the answer key prompt](../prompts/draft-answer-key.txt) describes: the points you expect, the file behind each, how to match them, and a pass rule that names the serious errors.
+Save the key you approved with [the answer key prompt](../prompts/draft-answer-key.txt) as `key.md`: the points you expect, the file behind each, how to match them, and a pass rule that names the serious errors.
 
 ## benchmark.toml
 
