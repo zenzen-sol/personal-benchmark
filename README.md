@@ -35,7 +35,7 @@
 4. **Create reusable tests.** Take each question you chose in step 3 and write down the answer you’d accept for each matter where it applies. Do this before you start comparing models.
 
    - Look at the documents and emails you’ll give the model. Write down the facts or conclusions you’d expect it to find, one per line. Note which file supports each point so you can check it later.
-   - Mark which points the model has to get right. If the files support more than one answer, write down what else you’d accept.
+   - Mark which points the model has to get right. For a list task, write down every item you expect it to find and what counts as a match. If the files support more than one answer, write down what else you’d accept.
    - You can ask your AI to draft the list for you. Use this prompt for one matter at a time and give it the same files you’ll use in the test. Check the draft yourself and save it in a separate file for the comparison report. [Draft an answer key](prompts/draft-answer-key.txt)
    - Your goal is to have clear, measurable answers to each question for every matter you’ll test. Each point should be clear enough to score as right, wrong, or missing.
 
@@ -49,7 +49,8 @@
 
 6. **Decide what to use.** Give your AI assistant the saved replies, questions, answer keys, and run log. Ask it to score the replies and produce a report that compares each model or runner on the same tests. [Compile a benchmark report](prompts/compile-benchmark-report.txt)
 
-   - Read the report by task. Look at how often each setup got the required points right, where it made mistakes that would matter, and which tests it couldn’t finish. Use the details in the report to understand any errors or close calls that could change your choice.
+   - For list tasks, look at precision (how much of what the model returned was right), recall (how much of the correct list it found), and F1 (a score that balances precision and recall). For questions with a single right answer, look at how often each model got it right. For judgment calls, look at how many of your requirements the answer met.
+   - Check how many of the same tests each setup completed, including your hard matters. Look at how often it made a mistake that would affect your work. Use the details in the report to understand errors or close calls that could change your choice.
    - Look at speed and cost alongside quality. If you recorded time spent checking or fixing replies, include that when comparing a setup with how you usually work. If two setups are close, repeat a few of the same tests and see whether the difference holds up.
    - When you try a new model or runner, use the same saved questions, files, and answer keys, then regenerate the report with the new results alongside the old ones. To see what difference a new runner makes, try the same model in both. To see what difference a new model makes, use the same runner and settings where you can.
    - If you correct an answer key, note what changed and regenerate the report using the saved replies and the corrected key. If you change a question or the files a model sees, save a new version and rerun that test on the setups you still want to compare.

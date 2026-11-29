@@ -3,38 +3,75 @@ a model or setup for each kind of work. Use the questions, record of files
 sent, checked answer keys, saved replies, and run log I provide. Use any
 source files I supply to verify disputed points.
 
-1. Match runs by matter, question, and the version of the files the model
-   received. Use the same answer key for every setup on that test. For a
-   side-by-side quality comparison, use the same tests completed by every
-   setup in that comparison. Show how many tests were planned, completed,
-   failed, or couldn’t be matched. If there’s no common set to compare, say
-   which tests I need to rerun. If I haven’t specified which runs to compare,
-   use the first recorded attempt per setup and test. Show repeat runs
-   separately so I can see how much the scores varied.
+1. Match runs by matter, task, exact question, and version of the files
+   each model received. Use the same answer key for every setup on each
+   test. Calculate quality comparisons on the same completed tests for
+   all setups being compared. Show how many tests were planned, completed,
+   failed, had no saved result, or couldn’t be matched. If there’s no
+   common set, say what to rerun. If I haven’t specified which runs to
+   compare, use the first recorded attempt for each setup and test.
+   Report repeat runs separately so I can see how much results vary.
 
-2. Score the replies against the answer keys, point by point. Credit
-   equivalent wording and any alternatives the key accepts. Mark required
-   points as right, wrong, missing, or unclear. Also flag unsupported
-   additions and mistakes that the key identifies as material. Give a short
-   reason for each finding and refer to the relevant part of the reply and
-   key or source. Flag likely gaps in a key for my attention and keep the
-   key as supplied. Use the same scoring rules for every setup.
+2. Apply the scoring rules and accepted alternatives in the answer key.
+   Use direct checks for values you can match reliably. Where wording or
+   judgment varies, check the meaning against the same criteria. Score
+   each reply independently and hide model names while grading where
+   practical. Record a short reason with the relevant part of the reply
+   and the key or source. Flag gaps in the key and preserve the supplied
+   version. If an unresolved grading issue affects a score, exclude that
+   test from the headline quality comparison for all compared setups
+   and report why.
 
-3. Put a short summary and a side-by-side table at the top of the report.
-   For each task, show how many required points each setup got right out
-   of the same total, along with material errors and run completion. Show
-   how many points were unclear and leave them out of the percentage on
-   the same basis for every setup. Show typical elapsed time and cost per
-   test where the run log supports a like-for-like comparison. Distinguish
-   actual charges from estimates and mark missing figures as unavailable.
-   Include ordinary and hard matters when they’re labeled. Explain where
-   the differences would matter in my work and which results were close.
+3. Choose metrics that fit the task and apply them consistently.
 
-4. Include the scored details by matter and question so I can trace the
-   summary back to the replies. Highlight the important errors and close
-   calls with their evidence. Record the models, settings, test versions,
-   and scoring approach used. Save a standalone HTML report and a CSV of
-   the scored details. If you can’t save files, present the report and
-   scored details here.
+   - For a list with a checked key that specifies all required items,
+     report precision, recall, and F1. Match each returned item to at
+     most one key item and credit each key item once. Count correct
+     required matches as true positives (TP), wrong items and extra or
+     duplicate entries as false positives (FP), and missed required items
+     as false negatives (FN). Use the same matching rules for required
+     fields, aliases, and equivalent wording. Allowed optional entries
+     get no credit or penalty. An incorrect substitute counts as an
+     incorrect entry and a missed required item when it leaves the
+     required item unmatched.
+
+     Precision = TP / (TP + FP)
+     Recall    = TP / (TP + FN)
+     F1        = 2 * TP / (2 * TP + FP + FN)
+
+     Mark a metric unavailable when its denominator is zero. Report the
+     counts and calculate the main figures from pooled item counts across
+     the matched matters for each task. Also show the average of the
+     per-matter F1 scores for matters with at least one required item,
+     so each of those matters counts equally. Report the number of
+     matters behind each figure and show correctly empty results in the
+     per-matter details.
+
+   - For questions with one checkable answer, report accuracy as the
+     number of correct answers divided by the number of graded tests.
+     For judgment calls, report the share of required answer-key points
+     met and flag unsupported assertions. Show right, wrong, missing,
+     and unclear findings in the details. Use the same scorable tests
+     and points for every setup in the comparison.
+
+   - For every task, report the number and share of graded tests with
+     at least one material error, using the key’s criteria. Flag possible
+     material errors for review when the key leaves the consequence open.
+     Show completion rates with counts and keep failed runs visible.
+
+4. Lead with a plain-language summary and a side-by-side table by task.
+   Include ordinary and hard matters when labeled. Show median elapsed
+   time and cost per test where measurements are available on the same
+   runs for all compared setups. Distinguish actual charges from estimates
+   and show the number of measurements. Mark unavailable figures clearly.
+   Describe the quality, speed, and cost tradeoffs. Use the per-matter
+   results and repeat-run ranges to explain close calls, especially with
+   small samples.
+
+5. Include scored details by matter and task, with the run settings,
+   test and key versions, and evidence for important errors or uncertain
+   findings. Check that the totals in the report agree with the detailed
+   scores. Save a standalone HTML report and a CSV of the scored details.
+   If you can’t save files, present the report and scored details here.
 
 [Attach the benchmark materials or enter the folder path]
